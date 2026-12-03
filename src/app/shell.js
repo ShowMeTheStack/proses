@@ -1,10 +1,10 @@
-// The frame around Proses's pages, as in the sister tools: the sections of the top bar (Topics, Learn, Courses, Labs,
+// The frame around Proses's pages, as in the sister tools: the sections of the top bar (Topics, Learn, Labs,
 // Challenges), the home page, the settings dialog, About, share links (#share=code opens a shared lab setup or a
 // topic's input) and autosave. S.Shell holds it all; the app (app.js) calls it.
 (function (S) {
   'use strict';
   const { h, icon } = S.UI;
-  const NAV = [['topics', 'Topics', 'library'], ['learn', 'Learn', 'learn'], ['courses', 'Courses', 'route'], ['labs', 'Labs', 'chip'], ['challenges', 'Challenges', 'trophy']];
+  const NAV = [['topics', 'Topics', 'library'], ['learn', 'Learn', 'learn'], ['labs', 'Labs', 'chip'], ['challenges', 'Challenges', 'trophy']];
   // other names a link may use for a page
   const ALIAS = { topic: 'topics', part: 'topics', lesson: 'learn', exercise: 'learn', tour: 'learn', course: 'courses', challenge: 'challenges', scenes: 'demo', lab: 'labs' };
   const frame = () => document.getElementById('app') || document.body;

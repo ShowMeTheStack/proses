@@ -35,22 +35,6 @@
     solution: { pageBytes: 4096, bits: [8, 6, 6, 7] },
     wrong: [{ pageBytes: 4096, bits: [9, 9, 9] }, { pageBytes: 65536, bits: [7, 8, 8] }, { pageBytes: 4096, bits: [13, 14] }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'mm-tour', title: 'Tour: main memory', blurb: 'Base and bounds, the fits, segments, the address split, the TLB, a four-level walk and the Memory lab, in nine steps.',
-    steps: [
-      { route: 'part=memory', target: '#main', text: 'Part 10 of the catalogue: how a logical address becomes a physical one, and how memory is shared out among processes.' },
-      { route: 'topic=mem-base-bounds', target: '#stageWrap', text: 'The simplest MMU: a limit register checks every address and a base register relocates it. Watch logical 6144 trap.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=mem-fits', target: '#inputs', text: 'Choose first, best, worst or next fit and the same requests leave different holes behind.' },
-      { route: 'topic=mem-paging', target: '#stageWrap', text: 'Paging: the low bits pass through as the offset, the high bits are replaced by a frame number from the page table.' },
-      { route: 'topic=mem-tlb', target: '#stageWrap', text: 'The TLB caches translations: hits skip the walk, misses pay for it. Change the associativity and count the hits.' },
-      { route: 'topic=mem-walk', target: '#stageWrap', text: 'A four-level walk on x86-64, entry by entry: four reads of the tables before the data.' },
-      { route: 'labs/memory', target: '#labView', text: 'The Memory lab: choose the bits, the page size, the levels, the TLB and the table design, then type addresses and watch each one translated.' },
-      { route: 'learn', target: '[data-chapter="mm-binding"]', text: 'The lessons and exercises of this part start here: addresses to split, tables to walk, TLBs to fill, and two page-table designs to fit a budget.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'mm-course', title: 'Main memory', blurb: 'All fifteen topics of part 10, from base and bounds to inverted page tables, with lessons and exercises on the way.',
@@ -95,7 +79,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'memory').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p10 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['mm-x-bb-trap', 'mm-x-fit-table', 'mm-x-seg-table', 'mm-x-split-32', 'mm-x-tlb-table', 'mm-x-code-split', 'mm-x-walk-16', 'mm-x-walk-fault', 'mm-x-which-design'])
       S.Checks.push({ group: 'learn', name: 'p10 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p10 course mm-course', hash: 'course=mm-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p10 learn part memory', hash: 'learn', ready: "document.querySelector('#learn-part-memory .learn-table')", sel: '#learn-part-memory' });
     for (const id of ['mm-ch-sensor', 'mm-ch-board']) S.Checks.push({ group: 'learn', name: 'p10 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

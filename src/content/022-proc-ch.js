@@ -30,21 +30,6 @@
     solution: { src: RUNNER },
     wrong: [{ src: STARTER }, { src: RUNNER.replace('    while (wait(NULL) > 0)\n        ;\n', '').replace('        while (waitpid(-1, NULL, WNOHANG) > 0)\n            ;\n', '') }, { src: RUNNER.replace('WEXITSTATUS(st) != 0)\n            printf("! %s exited with %d\\n", argv[0], WEXITSTATUS(st));', 'st != 0)\n            printf("! %s exited with %d\\n", argv[0], st);') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'proc-tour', title: 'Tour: processes', blurb: 'A program running, fork, exec and wait, zombies and orphans, and why a printf can print twice, in eight steps.',
-    steps: [
-      { route: 'part=processes', target: '#main', text: 'Part 2 of the catalogue: what a process is, how one is made from another, and what is left of it when it ends.' },
-      { route: 'topic=p02-layout', target: '#stageWrap', text: 'A process\'s address space as it runs: the stack grows down with each call, the heap grows up with each malloc.' },
-      { route: 'topic=p02-states', target: '#stageWrap', text: 'The state diagram, live: watch each process move between ready, running and blocked, and on to zombie.' },
-      { route: 'topic=p02-fork', target: '#btnPlay', text: 'fork returns twice. Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=p02-forktree', target: '#inputs', text: 'Choose a program and N: forks in a loop, a fan, a chain, fork() && fork(). The tree grows as the processes run.' },
-      { route: 'topic=p02-zombie', target: '#stageWrap', text: 'A zombie waits for its parent\'s wait; an orphan is adopted by init, which reaps it.' },
-      { route: 'topic=p02-stdio', target: '#stageWrap', text: 'stdout\'s buffer is copied by fork: switch stdout to a pipe and see a line printed twice.' },
-      { route: 'learn', target: '[data-chapter="proc-image"]', text: 'The lessons and exercises of this part start here: outputs of fork programs, process trees, status words, and C to write and check.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'proc-course', title: 'Processes', blurb: 'All twelve topics of part 2, from a program\'s address space to every order its processes can print in, with lessons and exercises on the way.',
@@ -89,7 +74,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'processes').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['proc-x-where', 'proc-x-switch-table', 'proc-x-beans', 'proc-x-fan-orders', 'proc-x-tree-parents', 'proc-x-code-run', 'proc-x-status', 'proc-x-family', 'proc-x-code-detach', 'proc-x-cow-count', 'proc-x-pipe-twice'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course proc-course', hash: 'course=proc-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part processes', hash: 'learn', ready: "document.querySelector('#learn-part-processes .learn-table')", sel: '#learn-part-processes' });
     S.Checks.push({ group: 'learn', name: 'proc challenge proc-ch-runner', hash: 'challenge/proc-ch-runner', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

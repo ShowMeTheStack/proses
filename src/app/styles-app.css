@@ -1,4 +1,4 @@
-/* The app around the pictures, as in the sister tools: the topic player, lessons, exercises, courses, tours, the
+/* The app around the pictures, as in the sister tools: the topic player, lessons, exercises, the
    settings and author dialogs, and their phone and projector layouts. The top bar, buttons, dialogs and the stage
    are in styles.css. */
 html, body { min-height: 100%; }
@@ -207,9 +207,6 @@ a.btn.primary { color: var(--accent-text); }
 .learn-sum { display: grid; grid-template-columns: auto minmax(80px, 200px); gap: 4px 12px; align-items: center; margin: 6px 0 4px; font-size: 14px; color: var(--muted); max-width: 420px; }
 .learn-sum b { color: var(--text); }
 .learn-sum .fc-bar { margin: 0; }
-.tour-list { display: flex; gap: 8px; flex-wrap: wrap; }
-.tour-list .chip { display: inline-flex; gap: 6px; align-items: center; }
-.tour-list .chip svg { width: 15px; height: 15px; }
 .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 10px; }
 .chap-card { padding: 14px 16px; }
 .chap-card h3 { margin: 0 0 2px; font-size: 16px; }
@@ -314,12 +311,6 @@ a.btn.primary { color: var(--accent-text); }
 .cs-dot.done { background: var(--good); border-color: var(--good); }
 .cs-dot.on { border-color: var(--accent); background: var(--accent); transform: scale(1.25); }
 .course-nav { display: flex; gap: 8px; }
-.tour { position: fixed; z-index: 95; width: min(360px, calc(100vw - 24px)); background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 12px 14px; }
-.tour-k { font-size: 12px; color: var(--muted); font-weight: 700; padding-right: 30px; }
-.tour-t { margin: 6px 0 10px; line-height: 1.5; }
-.tour-b { display: flex; gap: 8px; justify-content: flex-end; }
-.tour-x { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; }
-.tour-hi { outline: 3px solid var(--hot) !important; outline-offset: 3px; border-radius: 10px; transition: outline-color .2s; }
 :root[data-projector="on"] .work { grid-template-columns: minmax(0, 1fr) 460px; }
 :root[data-projector="on"] .topic .stage-wrap { height: clamp(380px, 68vh, 1000px); }
 :root[data-projector="on"] .ls-fig .stage-wrap, :root[data-projector="on"] .run-player .stage-wrap, :root[data-projector="on"] .cmp-player .stage-wrap { height: 52vh; }
@@ -447,3 +438,43 @@ a.topic-link { font-weight: 600; text-decoration-thickness: 1px; text-underline-
 .tool-card.soon:hover { border-color: var(--border); }
 .tool-card .soon-tag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 a.tool-card { color: inherit; text-decoration: none; }
+
+/* Learn: one curated table per chapter, and the learning bar */
+.part-head .part-n { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.part-start { margin: 0 0 10px; }
+.learn-chapter { padding: 0; margin: 0 0 14px; overflow: hidden; }
+.lc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.lc-head h3 { margin: 0; font-size: 15px; }
+.lc-head .lc-n { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+.lc-head .fc-bar { flex: 0 0 110px; margin: 0; }
+.lc-blurb { margin: 8px 14px 0; font-size: 13px; }
+.learn-table { list-style: none; margin: 0; padding: 4px 0; counter-reset: lt; }
+.learn-table li { display: grid; grid-template-columns: 26px 92px 1fr auto; gap: 4px 10px; align-items: start; padding: 7px 14px; border-top: 1px solid var(--border); font-size: 14px; }
+.learn-table li:first-child { border-top: 0; }
+.learn-table .lt-mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border); display: grid; place-items: center; margin-top: 1px; }
+.learn-table li.done .lt-mark { background: var(--good); border-color: var(--good); color: #fff; }
+.learn-table .lt-mark svg { width: 12px; height: 12px; }
+.learn-table .lt-kind { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 2px; }
+.learn-table .lt-kind svg { width: 13px; height: 13px; }
+.learn-table .lt-main a { color: var(--text); font-weight: 560; text-decoration: none; }
+.learn-table .lt-main a:hover { color: var(--accent); text-decoration: underline; }
+.learn-table li.done .lt-main a { color: var(--muted); }
+.learn-table .lt-main p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.learn-table .lt-meta { color: var(--muted); font-size: 12px; white-space: nowrap; margin-top: 2px; }
+.learn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; margin: 0 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.learn-bar .lb-where { flex: 1 1 320px; min-width: 0; }
+.learn-bar .lb-top { font-size: 13px; }
+.learn-bar .lb-top a { color: var(--accent); }
+.learn-bar .lb-sub { font-size: 12.5px; margin-top: 2px; }
+.learn-bar .lb-note { margin: 4px 0 0; font-size: 13.5px; }
+.learn-bar .lb-nav { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.learn-bar .lb-done { display: inline-flex; align-items: center; gap: 4px; color: var(--good); font-weight: 650; font-size: 13px; }
+.learn-bar .lb-done svg { width: 15px; height: 15px; }
+@media (max-width: 600px) {
+  .learn-table li { grid-template-columns: 22px 1fr auto; }
+  .learn-table .lt-kind { grid-column: 2; grid-row: 2; }
+  .learn-table .lt-main { grid-column: 2; grid-row: 1; }
+  .learn-table .lt-meta { grid-column: 3; grid-row: 1; }
+  .lc-head .lc-n { margin-left: 0; } .lc-head .fc-bar { flex: 1 1 100%; }
+  .learn-bar .lb-nav { margin-left: 0; width: 100%; justify-content: flex-end; }
+}

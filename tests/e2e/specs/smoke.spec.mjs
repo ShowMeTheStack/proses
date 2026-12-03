@@ -3,7 +3,7 @@
 // page and its players, the empty pages, and every page at phone width.
 import { assert } from '../lib.mjs';
 
-const SECTIONS = ['topics', 'learn', 'courses', 'labs', 'challenges'];
+const SECTIONS = ['topics', 'learn', 'labs', 'challenges'];
 const SIBLINGS = ['See', 'Strux', 'Baysik', 'Lohgo', 'Kwery', 'Tooring', 'Sirkit', 'Sifer', 'Nooral'];
 
 export default function (t) {
@@ -48,8 +48,12 @@ export default function (t) {
     await p.route('challenges');
     const nCh = await p.ev('Proses.Content.challenges.size');
     if (!nCh) assert.match(await p.text('#challengesView'), /No challenges yet/); else assert.equal(await p.count('.ch-card'), nCh, 'a card a challenge');
+    // Learn lists everything in one order (topics too), a table per chapter; old course links land on Learn
+    await p.route('learn');
+    assert.ok((await p.count('.learn-table li[data-kind="topic"]')) > 0, 'Learn lists topics');
     await p.route('courses');
-    assert.ok(await p.exists('#coursesView'));
+    await p.wait("document.querySelector('#learnView')");
+    assert.ok(await p.exists('#learnView'), '#courses lands on Learn');
     // a planned lab not registered yet says it is on its way (the registry's own list, so this holds as labs arrive)
     await p.ev("Proses.Labs.planned.some((x) => x[0] === 'zz-planned') || Proses.Labs.planned.push(['zz-planned', 'Planned test lab', 'chip', 'Not built.']); 1");
     await p.route('labs/zz-planned');

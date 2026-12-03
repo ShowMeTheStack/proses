@@ -352,21 +352,6 @@ int main(void) {
     ],
   });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'syn-tour', title: 'Tour: synchronisation tools', blurb: 'A lost update, Peterson on a reordering machine, spinlocks against a sleeping mutex, semaphores, and the while-loop rule, in eight steps.',
-    steps: [
-      { route: 'part=sync', target: '#main', text: 'Part 7 of the catalogue: what goes wrong when threads share memory, and the tools that keep them in order.' },
-      { route: 'topic=sync-race-steps', target: '#stageWrap', text: 'count++ is a load, an add and a store. Two threads that load before either stores lose an update, silently.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=sync-race-tree', target: '#stageWrap', text: 'Every interleaving of two such threads as a tree: 20 schedules, and only 2 end with the right count.' },
-      { route: 'topic=sync-peterson-tso', target: '#inputs', text: 'Peterson\'s algorithm on a machine with store buffers: both threads get in. Switch to the fenced variant here and the checker finds no violation.' },
-      { route: 'topic=sync-mutex', target: '#inputs', text: 'A spinlock and a mutex on one CPU, same work: choose the kind here and compare the wasted steps.' },
-      { route: 'topic=sync-condvar', target: '#inputs', text: 'Condition variables: signal or broadcast, if or while. Each wrong choice comes with the schedule that breaks it.' },
-      { route: 'learn', target: '[data-chapter="syn-races"]', text: 'The lessons and exercises of this part start here: interleavings counted, semaphores traced by hand, and C programs to fix, checked over every schedule.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'syn-course', title: 'Synchronisation tools', blurb: 'All eighteen topics of part 7, from the lost update to the model checker, with lessons and exercises on the way.',
@@ -412,7 +397,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'sync').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['syn-x-race-table', 'syn-x-race-outputs', 'syn-x-cs-check', 'syn-x-n-schedules', 'syn-x-sem-lock', 'syn-x-sem-meet', 'syn-x-sem-blocked', 'syn-x-code-gate', 'syn-x-code-wake'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course syn-course', hash: 'course=syn-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part sync', hash: 'learn', ready: "document.querySelector('#learn-part-sync .learn-table')", sel: '#learn-part-sync' });
     for (const id of ['syn-ch-lanes', 'syn-ch-latch', 'syn-ch-turns']) S.Checks.push({ group: 'learn', name: 'syn challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

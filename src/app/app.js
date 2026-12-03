@@ -49,7 +49,7 @@
     settingsDialog() { S.Shell.settings(this); }
     about() { S.Shell.about(this); }
     share(kind, data) { return S.Shell.share(kind, data); }
-    markDone(t) { if (S.Learner) S.Learner.markDone(t); }
+    markDone(t) { if (S.Learner) S.Learner.markDone(t); if (S.LearnFlow && S.LearnFlow.ping) S.LearnFlow.ping(); }
     pageOf(hash) { return S.Shell.pageOf(hash); }
     route() {
       let hash = '';
@@ -73,6 +73,7 @@
         if (pg.wide) main.classList.add('wide');
         try { this.page = pg.open(this, main, rest) || {}; }
         catch (e) { main.innerHTML = ''; main.appendChild(S.UI.empty('warn', 'This page could not open', String(e.message || e))); if (typeof console !== 'undefined') console.error(e); }
+        if (S.LearnFlow) try { S.LearnFlow.after(this, main, hash, id); } catch (e) { if (typeof console !== 'undefined') console.error(e); }
         if (pg.title) document.title = pg.title + ' · Proses';
         if (!this.page || !this.page.async) requestAnimationFrame(() => { window.__prosesReady = true; });
         window.scrollTo(0, 0);

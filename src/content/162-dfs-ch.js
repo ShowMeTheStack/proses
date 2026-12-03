@@ -4,22 +4,7 @@
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('dfs-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'dfs-tour', title: 'Tour: distributed file systems', blurb: 'Messages, retries, stale reads, callback promises and the distributed workbench of the File-system lab, in eight steps.',
-    steps: [
-      { route: 'part=dfs', target: '#main', text: 'Part 16 of the catalogue: a file system reached over the network, where every call can become messages, and messages can be lost.' },
-      { route: 'topic=dfs-model', target: '#stageWrap', text: 'One client and a server on a timeline. Each request crosses to the server and its reply comes back; the counters add up the messages and bytes.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=dfs-stateless', target: '#inputs', text: 'Lose a reply, lose a request, or crash the server: the client cannot tell which, so it sends the same request again. Safe, because the requests are idempotent.' },
-      { route: 'topic=dfs-attr', target: '#stageWrap', text: 'Cached attributes save a question per read, and let another client\'s change go unseen for up to the timeout: watch the stale read at t = 8.' },
-      { route: 'topic=dfs-afs', target: '#stageWrap', text: 'Whole files with callback promises: an open with a promise costs no message, and a store breaks the other clients\' promises.' },
-      { lab: 'fs', setup: { mode: 'dfs' }, target: '#labView', text: 'The File-system lab\'s distributed workbench: script two clients, lose messages, crash the server, switch the protocol, and count what each design costs.' },
-      { route: 'learn', target: '[data-chapter="dfs-wire"]', text: 'The lessons and exercises of this part start here: retries to trace, stale reads to find, promises to count, and the two designs to cost out.' },
-    ],
-  });
+  if (!C || C.courses.has('dfs-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -59,6 +44,6 @@
     for (const id of C.chapters.filter((c) => c.part === 'dfs').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p16 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['dfs-x-requests', 'dfs-x-idem', 'dfs-x-retry-table', 'dfs-x-dup-table', 'dfs-x-stale-set', 'dfs-x-c2o-table', 'dfs-x-lost-count', 'dfs-x-afs-table', 'dfs-x-probe-set', 'dfs-x-cost-table'])
       S.Checks.push({ group: 'learn', name: 'p16 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p16 course dfs-course', hash: 'course=dfs-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p16 learn part dfs', hash: 'learn', ready: "document.querySelector('#learn-part-dfs .learn-table')", sel: '#learn-part-dfs' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

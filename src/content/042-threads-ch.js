@@ -44,21 +44,6 @@
     solution: { src: ONCE },
     wrong: [{ src: ONCE.replace('    pthread_mutex_lock(&om);\n', '').replace('    pthread_mutex_unlock(&om);\n', '') }, { src: ONCE.replace('        ready = 1;\n', '') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'thr-tour', title: 'Tour: threads', blurb: 'One address space with several stacks, the threading models, create and join, fork in a threaded program, pools and Amdahl\'s law, in eight steps.',
-    steps: [
-      { route: 'part=threads', target: '#main', text: 'Part 4 of the catalogue: several flows of control inside one process, what they share, and ways to put them to work.' },
-      { route: 'topic=thr-space', target: '#stageWrap', text: 'Two threads in one address space: one copy of the code, globals and heap, and a stack for each thread. Switch the input to fork to see two children that share nothing writable.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=thr-models', target: '#inputs', text: 'Choose a model: many-to-one stops every thread when one blocks; one-to-one lets each block alone.' },
-      { route: 'topic=thr-join', target: '#stageWrap', text: 'pthread_create and pthread_join on real C: a thread that ends early keeps its value until main joins it.' },
-      { route: 'topic=thr-fork', target: '#stageWrap', text: 'fork in a threaded program copies only the calling thread, and a lock held by another thread is copied held, for ever.' },
-      { route: 'topic=thr-amdahl', target: '#stageWrap', text: 'Amdahl\'s law: with a fifth of the work serial, sixteen cores give a speed-up of 4, and no number of cores can pass 5.' },
-      { route: 'learn', target: '[data-chapter="thr-basics"]', text: 'The lessons and exercises of this part start here: outputs of thread programs, the threading models by hand, and C to write and check.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'thr-course', title: 'Threads', blurb: 'All twelve topics of part 4, from one address space with several stacks to Amdahl\'s law, with lessons and exercises on the way.',
@@ -99,7 +84,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'threads').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['thr-x-shared', 'thr-x-first', 'thr-x-model-finish', 'thr-x-m2m-end', 'thr-x-arg', 'thr-x-code-primes', 'thr-x-cancel-point', 'thr-x-pool-table', 'thr-x-parfor-three', 'thr-x-cyclic-set', 'thr-x-amdahl'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course thr-course', hash: 'course=thr-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part threads', hash: 'learn', ready: "document.querySelector('#learn-part-threads .learn-table')", sel: '#learn-part-threads' });
     for (const id of ['thr-ch-loop', 'thr-ch-once']) S.Checks.push({ group: 'learn', name: 'thr challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

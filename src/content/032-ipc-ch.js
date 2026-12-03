@@ -256,21 +256,6 @@ int main(void) {
     solution: { src: SH2 },
     wrong: [{ src: SH1 }, { src: SH2.replace('    signal(SIGCHLD, reap);\n', '') }, { src: SH2.replace('    while (waitpid(-1, NULL, WNOHANG) > 0)\n        ;', '    while (wait(NULL) > 0)\n        ;') }, { src: SH2.replace('    while (waitpid(-1, NULL, WNOHANG) > 0)\n        ;', '    waitpid(-1, NULL, WNOHANG);').replace('    while (wait(NULL) > 0)\n        ;\n    return 0;', '    return 0;') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'ipc-tour', title: 'Tour: IPC and signals', blurb: 'Pipes and descriptor tables, dup2, shared memory against messages, signals and SIGCHLD, and a small shell, in eight steps.',
-    steps: [
-      { route: 'part=ipc', target: '#main', text: 'Part 3 of the catalogue: how processes talk to each other, and how the kernel taps them on the shoulder.' },
-      { route: 'topic=p03-pipe', target: '#stageWrap', text: 'A real C program makes a pipe and forks. Beside the code: each process\'s descriptors, the open-file entries and the bytes in the pipe.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=p03-dup', target: '#inputs', text: 'dup2 moves a descriptor: this is how a shell sends a program\'s output into a file, without the program knowing.' },
-      { route: 'topic=p03-msg', target: '#inputs', text: 'Message passing with its three choices: naming, the size of the queue, and whether send and receive wait.' },
-      { route: 'topic=p03-sigchld', target: '#stageWrap', text: 'SIGCHLD and a handler that reaps in a loop: two exits can arrive as one signal.' },
-      { route: 'topic=p03-shell-pipe', target: '#stageWrap', text: 'A shell runs ls | wc: one pipe, two children, dup2 in each, and every unused end closed.' },
-      { route: 'learn', target: '[data-chapter="ipc-pipes"]', text: 'The lessons and exercises of this part start here: outputs to predict, process trees, and C to write and check, up to a shell of your own.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'ipc-course', title: 'IPC and signals', blurb: 'All eighteen topics of part 3, from a pipe between parent and child to a shell with background jobs, with lessons and exercises on the way.',
@@ -322,7 +307,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'ipc').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['ipc-x-pipe-orders', 'ipc-x-code-pipe', 'ipc-x-msg-waits', 'ipc-x-retry-table', 'ipc-x-mask-count', 'ipc-x-once-tree', 'ipc-x-code-sigchld', 'ipc-x-bg-tree', 'ipc-x-idempotent', 'ipc-x-rpc-bytes'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course ipc-course', hash: 'course=ipc-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part ipc', hash: 'learn', ready: "document.querySelector('#learn-part-ipc .learn-table')", sel: '#learn-part-ipc' });
     for (const id of ['ipc-ch-pipes', 'ipc-ch-jobs']) S.Checks.push({ group: 'learn', name: 'ipc challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

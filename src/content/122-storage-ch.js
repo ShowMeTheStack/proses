@@ -32,22 +32,6 @@
     solution: { order: [1, 3, 0, 4, 9, 2, 6, 8, 5, 7] },
     wrong: [{ policy: 'fcfs', dir: 'up' }, { order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }, { order: [3, 0, 2, 4, 1, 5, 6, 7, 8, 9] }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'ms-tour', title: 'Tour: mass storage', blurb: 'A block\'s place on the platter, the time of a request, the arm\'s policies, flash and its garbage, RAID parity and the Storage lab, in nine steps.',
-    steps: [
-      { route: 'part=storage', target: '#main', text: 'Part 12 of the catalogue: hard disks, the disk arm, solid-state drives, RAID, and the codes that catch damaged blocks.' },
-      { route: 'topic=disk-geometry', target: '#stageWrap', text: 'A block number becomes a cylinder, a head and a sector. Consecutive blocks follow each other round a track.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=disk-access', target: '#stageWrap', text: 'One request at a time: the seek, the wait for the platter, and the transfer, each worked out in milliseconds.' },
-      { route: 'topic=disk-arm', target: '#inputs', text: 'Choose the policy and the queue: first come first served, the nearest request, or a sweep. The movement and the waits follow.' },
-      { route: 'topic=ssd-gc', target: '#stageWrap', text: 'Flash is erased a block at a time, so garbage collection copies valid pages before it erases: write amplification.' },
-      { route: 'topic=raid-write', target: '#stageWrap', text: 'RAID parity worked bit by bit, and the four disk I/Os a small write costs.' },
-      { route: 'labs/storage', target: '#labView', text: 'The Storage lab: a disk, an SSD, a RAID array or an I/O path, set up as you like and run step by step.' },
-      { route: 'learn', target: '[data-chapter="ms-disk"]', text: 'The lessons and exercises of this part start here: queues to schedule, parity bytes to compute, and two arm-scheduling challenges.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'ms-course', title: 'Mass storage', blurb: 'All fifteen topics of part 12, from a block\'s place on the platter to a Hamming code, with lessons and exercises on the way.',
@@ -92,7 +76,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'storage').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p12 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['ms-x-chs', 'ms-x-req-time', 'ms-x-sstf', 'ms-x-best', 'ms-x-ftl', 'ms-x-victim', 'ms-x-levels', 'ms-x-chunk', 'ms-x-q', 'ms-x-detect'])
       S.Checks.push({ group: 'learn', name: 'p12 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p12 course ms-course', hash: 'course=ms-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p12 learn part storage', hash: 'learn', ready: "document.querySelector('#learn-part-storage .learn-table')", sel: '#learn-part-storage' });
     for (const id of ['ms-ch-tide', 'ms-ch-ledger']) S.Checks.push({ group: 'learn', name: 'p12 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

@@ -1,20 +1,18 @@
-// The content registry: chapters, lessons, exercises, tours, courses and challenges. Content files (src/content/*.js)
-// load after the app's scripts and call these to register what they hold; the lesson, exercise, tour and course
+// The content registry: chapters, lessons, exercises, courses and challenges. Content files (src/content/*.js)
+// load after the app's scripts and call these to register what they hold; the lesson, exercise and course
 // views read it back. Nothing here touches the page, so a checker can load it in node.
 //
 //   S.Content.chapter({id, part, n, title, blurb})                 part: one of S.parts' ids (processes, scheduling, ...); n orders chapters
 //   S.Content.lesson({id, chapter, title, minutes, summary, blocks: [...]})   blocks: see src/app/lessons.js
 //   S.Content.exercise({id, chapter, title, level: 1..3, kind, text, hints: [3], solution, wrong: [...], ...})
 //                                                                  kinds and their fields: src/app/check-basic.js
-//   S.Content.tour({id, title, blurb, steps: [{route, target, text, before(app), lab, setup}]})   lab: open that lab set
-//                                                                  up with setup (S.Labs.preset) when the step lands
 //   S.Content.course({id, title, blurb, steps: ['topic-id' | {topic, note} | {lesson} | {exercise}]})
 //   S.Content.challenge({id, n, title, level, kind, story, task, metric, metricName, higher, target, marks, limits,
 //                        hints: [3], solution, wrong, sample})   a challenge: see src/app/challenges-core.js
 (function (S) {
   'use strict';
   if (S.Content) return;
-  const C = (S.Content = { chapters: [], lessons: new Map(), exercises: new Map(), tours: new Map(), courses: new Map(), challenges: new Map(), errors: [] });
+  const C = (S.Content = { chapters: [], lessons: new Map(), exercises: new Map(), courses: new Map(), challenges: new Map(), errors: [] });
   const fail = (msg) => { C.errors.push(msg); };
   const need = (o, what, ...keys) => { for (const k of keys) if (o[k] === undefined || o[k] === null || o[k] === '') { fail(what + ' ' + (o.id || '?') + ' has no ' + k); return false; } return true; };
 
@@ -40,7 +38,6 @@
   };
   C.lesson = add(C.lessons, 'lessons', 'lesson');
   C.exercise = add(C.exercises, 'exercises', 'exercise');
-  C.tour = (t) => { if (need(t, 'tour', 'id', 'title', 'steps')) C.tours.set(t.id, t); return t; };
   C.course = (c) => { if (need(c, 'course', 'id', 'title', 'steps')) C.courses.set(c.id, c); return c; };
   C.challenge = (x) => {
     if (!need(x, 'challenge', 'id', 'title', 'kind', 'story', 'target')) return null;
@@ -63,5 +60,5 @@
   if (!S.Checks || S.Checks.some((c) => c.group === 'learn')) return;
   S.Checks.push({ group: 'topics', name: 'topics catalogue', hash: 'topics', ready: "document.querySelector('#topicsView')", sel: '#main' });
   S.Checks.push({ group: 'learn', name: 'learn list', hash: 'learn', ready: "document.querySelector('#learnView')", sel: '#main' });
-  S.Checks.push({ group: 'courses', name: 'courses list', hash: 'courses', ready: "document.querySelector('#coursesView')", sel: '#main' });
+  S.Checks.push({ group: 'learn', name: 'learn catalogue', hash: 'learn', ready: "document.querySelector('.learn-table')", sel: '#main' });
 })(globalThis.Proses = globalThis.Proses || {});

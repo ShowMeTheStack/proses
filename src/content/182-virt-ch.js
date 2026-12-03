@@ -5,24 +5,7 @@
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('vrt-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'vrt-tour', title: 'Tour: virtual machines and containers', blurb: 'Trap-and-emulate and the instructions that break it, translation and hardware support, the two-dimensional walk, I/O paths, namespaces and control groups, in ten steps.',
-    steps: [
-      { route: 'part=virtualisation', target: '#main', text: 'Part 18 of the catalogue: one machine shared by whole operating systems, and by containers on one kernel.' },
-      { route: 'topic=virt-popek-goldberg', target: '#stageWrap', text: 'Which instructions touch privileged state, and which of them trap in user mode. On old x86, four of the ones shown, among some seventeen on the real chip, do not: trap-and-emulate alone fails.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=virt-bt-hw', target: '#inputs', text: 'Choose binary translation or hardware support, and the guest code: watch each sensitive instruction rewritten into a call, or kept in guest mode.' },
-      { route: 'topic=virt-walk-2d', target: '#stageWrap', text: 'The two-dimensional walk: each guest level needs a whole host walk first. Four levels on four make 24 reads for one TLB miss.' },
-      { route: 'topic=virt-shadow-nested', target: '#stageWrap', text: 'Shadow page tables against nested paging, event by event: exits for every table edit and switch, against longer walks.' },
-      { route: 'topic=virt-io-compare', target: '#stageWrap', text: 'Emulated, paravirtual and passed-through devices, counted in exits, interrupts and copies.' },
-      { route: 'topic=virt-namespaces', target: '#inputs', text: 'Look at one kernel\'s processes from inside a container and from the host: the same processes, different numbers.' },
-      { route: 'labs/vmm', target: '#labView', text: 'The VM lab: six workbenches, from the 2-D walk to control groups, each with your own setup.' },
-      { route: 'learn', target: '[data-chapter="vrt-cpu"]', text: 'The lessons and exercises of this part start here.' },
-    ],
-  });
+  if (!C || C.courses.has('vrt-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -65,6 +48,6 @@
     for (const id of C.chapters.filter((c) => c.part === 'virtualisation').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p18 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['vrt-x-sensitive', 'vrt-x-fate-table', 'vrt-x-break-even', 'vrt-x-2d-table', 'vrt-x-sync-table', 'vrt-x-io-table', 'vrt-x-crossings', 'vrt-x-ns-see', 'vrt-x-ns-kinds', 'vrt-x-cg-weights', 'vrt-x-cg-oom'])
       S.Checks.push({ group: 'learn', name: 'p18 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p18 course vrt-course', hash: 'course=vrt-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p18 learn part virtualisation', hash: 'learn', ready: "document.querySelector('#learn-part-virtualisation .learn-table')", sel: '#learn-part-virtualisation' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

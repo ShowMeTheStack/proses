@@ -5,23 +5,7 @@
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('fi-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'fi-tour', title: 'Tour: file-system implementation', blurb: 'The disk layout, allocation, the walk to byte N, the cache, a crash with and without a journal, copy-on-write, a log, and the File-system lab, in nine steps.',
-    steps: [
-      { route: 'part=fsimpl', target: '#main', text: 'Part 15 of the catalogue: how a file system lays out a disk, finds a file\'s blocks, caches them, and survives a power cut.' },
-      { route: 'topic=fsi-layout', target: '#stageWrap', text: 'mkfs, block by block: the superblock, the two bitmaps, the inode table and the data region, with the sizes worked out from your geometry.' },
-      { route: 'topic=fsi-alloc', target: '#inputs', text: 'Choose contiguous, linked, FAT, extents or indexed: the same files laid out five ways, and what each costs to grow.' },
-      { route: 'topic=fsi-inode', target: '#stageWrap', text: 'The walk to byte N through direct, single, double and triple indirect pointers, an index at each level.' },
-      { route: 'topic=fsi-cache', target: '#stageWrap', text: 'The buffer cache: hits, misses, dirty blocks and the sync. Switch to write-through and count the writes.' },
-      { route: 'topic=fsi-journal', target: '#inputs', text: 'Cut the power after any write, in any journaling mode, and see what replay and fsck leave behind.' },
-      { route: 'topic=fsi-cow', target: '#stageWrap', text: 'Copy-on-write: new blocks bottom up, then one uberblock write makes the change live. Checksums catch a flipped bit.' },
-      { route: 'labs/fs', target: '#labView', text: 'The File-system lab: your own geometry, allocation, journal and cache; type commands, cut the power, walk to byte N, or switch to the copy-on-write and log-structured benches.' },
-      { route: 'learn', target: '[data-chapter="fi-layout"]', text: 'The lessons and exercises of this part start here: layouts to work out, inodes to walk, crash outcomes to predict, and a buffer cache to write in C.' },
-    ],
-  });
+  if (!C || C.courses.has('fi-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -76,6 +60,6 @@
     for (const id of C.chapters.filter((c) => c.part === 'fsimpl').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p15 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['fi-x-layout', 'fi-x-alloc-table', 'fi-x-walk-double', 'fi-x-max-1', 'fi-x-free-table', 'fi-x-cache-table', 'fi-x-code-lru', 'fi-x-fsck-table', 'fi-x-journal-overwrite', 'fi-x-lfs-score'])
       S.Checks.push({ group: 'learn', name: 'p15 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p15 course fi-course', hash: 'course=fi-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p15 learn part fsimpl', hash: 'learn', ready: "document.querySelector('#learn-part-fsimpl .learn-table')", sel: '#learn-part-fsimpl' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

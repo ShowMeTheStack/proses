@@ -48,22 +48,6 @@
     solution: { src: WSP },
     wrong: [{ src: WSP.replace('int from = t - delta + 1;', 'int from = t - delta;') }, { src: WSP.replace('            if (!seen)\n                distinct++;\n', '            distinct++;\n') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'vm-tour', title: 'Tour: virtual memory', blurb: 'The page-fault path, copy-on-write, replacement policies side by side, Belady\'s anomaly, thrashing, the working set and the VM lab, in nine steps.',
-    steps: [
-      { route: 'part=vm', target: '#main', text: 'Part 11 of the catalogue: pages brought in on demand, which page to evict, and how many frames each process needs.' },
-      { route: 'topic=vmem-fault-path', target: '#stageWrap', text: 'One page fault, step by step, each with its cost: nearly all of it is the disk.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=vmem-cow', target: '#stageWrap', text: 'fork with copy-on-write: frames are shared until a write, and copied only if still shared.' },
-      { route: 'topic=vmem-replace', target: '#inputs', text: 'Choose a policy, from FIFO and OPT to the clock family, and type your own reference string.' },
-      { route: 'topic=vmem-belady', target: '#stageWrap', text: 'Belady\'s anomaly: one more frame, one more fault, under FIFO.' },
-      { route: 'topic=vmem-thrashing', target: '#stageWrap', text: 'Thrashing: CPU utilisation climbs, peaks, and collapses as processes are added.' },
-      { route: 'labs/vm', target: '#labView', text: 'The VM lab: a reference string typed, generated or traced from C, up to three policies side by side, and a sweep of faults against frames.' },
-      { route: 'learn', target: '[data-chapter="vm-demand"]', text: 'The lessons and exercises of this part start here: replacement tables to fill, fault costs to work out, and two replay functions to write in C.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'vm-course', title: 'Virtual memory', blurb: 'All twenty topics of part 11, from the page-fault path to choosing a page size, with lessons and exercises on the way.',
@@ -111,7 +95,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'vm').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p11 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['vm-x-fault-order', 'vm-x-mmap', 'vm-x-lru-table', 'vm-x-second-table', 'vm-x-stack', 'vm-x-code-fifo', 'vm-x-prop', 'vm-x-ws', 'vm-x-buddy', 'vm-x-malloc'])
       S.Checks.push({ group: 'learn', name: 'p11 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p11 course vm-course', hash: 'course=vm-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p11 learn part vm', hash: 'learn', ready: "document.querySelector('#learn-part-vm .learn-table')", sel: '#learn-part-vm' });
     for (const id of ['vm-ch-clock', 'vm-ch-ws']) S.Checks.push({ group: 'learn', name: 'p11 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

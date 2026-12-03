@@ -32,21 +32,6 @@
     solution: { policy: 'multi', queue: 'per-core', quantum: 2, push: 1, pull: false },
     wrong: [{ policy: 'multi', queue: 'shared', quantum: 8, push: 0, pull: true }, { policy: 'multi', queue: 'per-core', quantum: 2, push: 0, pull: false }, { policy: 'multi', queue: 'per-core', quantum: 8, push: 0, pull: true }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'mrt-tour', title: 'Tour: multicore and real time', blurb: 'Queues per core, balancing and affinity, RM and EDF with their tests, and priority inversion with the protocols that bound it, in eight steps.',
-    steps: [
-      { route: 'part=multicore', target: '#main', text: 'Part 6 of the catalogue: scheduling several cores, scheduling to deadlines, and what a mutex does to priorities.' },
-      { route: 'topic=mc-queues', target: '#stageWrap', text: 'One ready queue shared by every core, or one per core: the same jobs, with a lock to share or a balance to keep.' },
-      { route: 'topic=mc-balance', target: '#inputs', text: 'Turn pull and push on and off here, and watch an idle core take work from a busy one, or not.' },
-      { route: 'topic=rt-model', target: '#stageWrap', text: 'Periodic tasks: each releases a job every period, and each job is due by a deadline. Their utilisation and hyperperiod come first.' },
-      { route: 'topic=rt-edf', target: '#stageWrap', text: 'Earliest deadline first meets a set that rate monotonic cannot: it ranks jobs by their deadlines, not tasks by their periods.' },
-      { route: 'topic=rt-rta', target: '#stageWrap', text: 'Response-time analysis: the worst response of each task, iterated to a fixed point and compared with its deadline.' },
-      { route: 'topic=pi-protocols', target: '#inputs', text: 'Priority inversion, then inheritance and the ceiling: choose the protocol here and compare how long the urgent task waits.' },
-      { route: 'learn', target: '[data-chapter="mrt-cores"]', text: 'The lessons and exercises of this part start here: core charts to fill in, RM and EDF by hand, schedulability tests, and inversion step by step.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'mrt-course', title: 'Multicore and real-time scheduling', blurb: 'All eleven topics of part 6, from per-core queues to the priority ceiling, with lessons and exercises on the way.',
@@ -82,7 +67,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'multicore').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['mrt-x-place', 'mrt-x-shared-chart', 'mrt-x-percore-chart', 'mrt-x-idle', 'mrt-x-warm', 'mrt-x-util', 'mrt-x-rm-gantt', 'mrt-x-edf-gantt', 'mrt-x-rm-miss', 'mrt-x-rta', 'mrt-x-demand', 'mrt-x-pi-chart', 'mrt-x-pi-table', 'mrt-x-chain'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course mrt-course', hash: 'course=mrt-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part multicore', hash: 'learn', ready: "document.querySelector('#learn-part-multicore .learn-table')", sel: '#learn-part-multicore' });
     for (const id of ['mrt-ch-core', 'mrt-ch-cores']) S.Checks.push({ group: 'learn', name: 'mrt challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

@@ -33,21 +33,6 @@
     solution: { policy: 'prio', preemptive: true, age: 2 },
     wrong: [{ policy: 'prio', preemptive: true, age: 0 }, { policy: 'prio', preemptive: true, age: 3 }, { policy: 'prio', preemptive: false, age: 8 }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'cpu-tour', title: 'Tour: CPU scheduling', blurb: 'Bursts and metrics, the convoy, shortest first, round robin and its quantum, the feedback queue, fair shares and the Scheduler lab, in eight steps.',
-    steps: [
-      { route: 'part=scheduling', target: '#main', text: 'Part 5 of the catalogue: one CPU, several jobs that want it, and the policies that decide who runs next.' },
-      { route: 'topic=sch-bursts', target: '#stageWrap', text: 'Every job alternates CPU bursts and I/O bursts. The scheduler chooses only among ready jobs; while one waits for its device another computes.' },
-      { target: '#btnPlay', text: 'Play steps through the schedule tick by tick; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=sch-fcfs', target: '#stageWrap', text: 'First come, first served: one long burst at the head of the queue holds every short job behind it, the convoy effect.' },
-      { route: 'topic=sch-quantum', target: '#inputs', text: 'Round robin trades response for switching. Change the cost of a switch here and watch the best quantum move.' },
-      { route: 'topic=sch-mlfq', target: '#stageWrap', text: 'The multilevel feedback queue learns which jobs are interactive by watching them, and boosts everyone now and then so nothing starves.' },
-      { route: 'labs/scheduler', target: '#labView', text: 'The Scheduler lab: type your own jobs, put up to four policies side by side, and read why each job runs when it does.' },
-      { route: 'learn', target: '[data-chapter="cpu-model"]', text: 'The lessons and exercises of this part start here: Gantt charts to paint by hand, metrics to work out, and two tuning challenges.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'cpu-course', title: 'CPU scheduling', blurb: 'All sixteen topics of part 5, from bursts and metrics to a fair scheduler with virtual runtime, with lessons and exercises on the way.',
@@ -90,7 +75,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'scheduling').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['cpu-x-ready', 'cpu-x-metrics', 'cpu-x-fcfs-io', 'cpu-x-convoy', 'cpu-x-srtn', 'cpu-x-predict-run', 'cpu-x-aging', 'cpu-x-rr-cs', 'cpu-x-quantum', 'cpu-x-mlq', 'cpu-x-mlfq3', 'cpu-x-stride', 'cpu-x-cfs-slice', 'cpu-x-compare'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course cpu-course', hash: 'course=cpu-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part scheduling', hash: 'learn', ready: "document.querySelector('#learn-part-scheduling .learn-table')", sel: '#learn-part-scheduling' });
     for (const id of ['cpu-ch-desk', 'cpu-ch-triage']) S.Checks.push({ group: 'learn', name: 'cpu challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

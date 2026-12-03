@@ -55,22 +55,6 @@
     solution: { src: SOL2 },
     wrong: [{ src: SOL1 }, { src: LATE }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'fa-tour', title: 'Tour: the file-system interface', blurb: 'A file\'s three places, the open-file tables, fork\'s shared offset, paths, links, mounting and permission bits, in nine steps.',
-    steps: [
-      { route: 'part=fsapi', target: '#main', text: 'Part 14 of the catalogue: files as a program sees them, through names, descriptors and permission bits.' },
-      { route: 'topic=fs-file-ops', target: '#stageWrap', text: 'A file is a directory entry, an inode and some data blocks. Each command lights up the parts it touches: stat only the inode, rename only directories.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=fs-open-tables', target: '#stageWrap', text: 'Descriptors point to open-file entries, which hold the offsets, and the entries point to inodes. Watch dup share an offset and a second open get its own.' },
-      { route: 'topic=fs-fork-offset', target: '#inputs', text: 'Open before fork and the writes follow one another; open after fork and they overwrite. Switch between the two here.' },
-      { route: 'topic=fs-symlinks', target: '#stageWrap', text: 'Hard links name an inode and keep it alive; symbolic links name a path and can dangle.' },
-      { route: 'topic=fs-permissions', target: '#inputs', text: 'Nine bits, three sets, and exactly one set applies. Change the uid and the mode and see who is let in.' },
-      { route: 'labs/fs', target: '#labView', text: 'The File-system lab: its Tables workbench runs your own open, read, write, dup and fork calls, and its Disk workbench shows every block a command changes.' },
-      { route: 'learn', target: '[data-chapter="fa-files"]', text: 'The lessons and exercises of this part start here, with two shell challenges about redirection at the end.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'fa-course', title: 'The file-system interface', blurb: 'All twelve topics of part 14, from a file\'s inode to permission bits, with lessons and exercises on the way.',
@@ -110,7 +94,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'fsapi').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p14 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['fa-x-size-table', 'fa-x-offsets-table', 'fa-x-fork-outputs', 'fa-x-code-append', 'fa-x-nlink-table', 'fa-x-sym-which', 'fa-x-perm-table', 'fa-x-access-which'])
       S.Checks.push({ group: 'learn', name: 'p14 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p14 course fa-course', hash: 'course=fa-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p14 learn part fsapi', hash: 'learn', ready: "document.querySelector('#learn-part-fsapi .learn-table')", sel: '#learn-part-fsapi' });
     for (const id of ['fa-ch-redirect', 'fa-ch-stderr']) S.Checks.push({ group: 'learn', name: 'p14 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

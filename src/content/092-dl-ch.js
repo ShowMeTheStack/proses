@@ -36,22 +36,6 @@
     hints: ['Two drivers jam when one holds shed a and waits for b while the other holds b and waits for a. Make that impossible.', 'Lock the lower-numbered shed first, whichever way the crates go: then nobody can hold a higher shed while waiting for a lower one. And a mutex locked twice by the same driver waits for itself.', 'if (from == to) return; int lo = from < to ? from : to; int hi = from < to ? to : from; lock shed[lo], then shed[hi]; move; unlock in reverse.'],
     solution: { src: GOOD }, wrong: [{ src: STARTER }, { src: NOSELF }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'dl-tour', title: 'Tour: deadlocks', blurb: 'The allocation graph closing a cycle, the four conditions, the banker\'s safety check, detection and recovery, lock order and the Deadlock lab, in nine steps.',
-    steps: [
-      { route: 'part=deadlock', target: '#main', text: 'Part 9 of the catalogue: processes that wait for each other for ever, and the four ways to deal with it: prevent, avoid, detect, or ignore.' },
-      { route: 'topic=dl-rag-live', target: '#stageWrap', text: 'The resource-allocation graph, drawn live: assignment edges from units to holders, request edges to the boxes, and the cycle that closes when two jobs take two resources in opposite orders.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=dl-conditions', target: '#inputs', text: 'Switch off one of the four conditions and the model checker shows that no schedule can deadlock any more.' },
-      { route: 'topic=dl-safety', target: '#stageWrap', text: 'The safety check, row by row: Need against Work, and Work growing as each process finishes and gives its allocation back.' },
-      { route: 'topic=dl-banker-request', target: '#stageWrap', text: 'The banker pretends to grant a request and checks the state it would leave. Free units can still be refused.' },
-      { route: 'topic=dl-recover-abort', target: '#stageWrap', text: 'Detection finds who is deadlocked; recovery aborts the cheapest, one at a time, until the knot comes undone.' },
-      { route: 'labs/deadlock', target: '#labView', text: 'The Deadlock lab: scripts or drawn graphs, the banker on your own tables, detection and recovery, and the four conditions switched on and off.' },
-      { route: 'learn', target: '[data-chapter="dl-graphs"]', text: 'The lessons and exercises of this part start here: cycles to find, safe sequences, requests to grant or refuse, and C programs whose locks must be put in order.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'dl-course', title: 'Deadlocks', blurb: 'All fourteen topics of part 9, from the allocation graph to livelock, with lessons and exercises on the way.',
@@ -95,7 +79,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'deadlock').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p09 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['dl-x-cycle-hidden', 'dl-x-units-deadlock', 'dl-x-waitfor', 'dl-x-need', 'dl-x-seq-five', 'dl-x-req-unsafe', 'dl-x-work', 'dl-x-detect-set', 'dl-x-code-ring'])
       S.Checks.push({ group: 'learn', name: 'p09 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p09 course dl-course', hash: 'course=dl-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p09 learn part deadlock', hash: 'learn', ready: "document.querySelector('#learn-part-deadlock .learn-table')", sel: '#learn-part-deadlock' });
     S.Checks.push({ group: 'learn', name: 'p09 challenge dl-ch-seeds', hash: 'challenge/dl-ch-seeds', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

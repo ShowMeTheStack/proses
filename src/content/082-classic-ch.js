@@ -451,21 +451,6 @@ int main(void) {
     hints: ['Count the arrivals under a lock; the last one in opens a gate for the others, who wait on it. That works for one stage.', 'At the next marker a fast climber could slip through a gate still open from the last stage. Use two gates and let the stages take turns: even stages wait on one, odd stages on the other, so a fast climber meets the gate that is still shut.', 'Under `count_lock`, note this stage\'s gate (stage number even or odd) and count yourself in. The last one in resets the count, moves the stage number on, posts this stage\'s gate n − 1 times and goes on; everyone else releases the lock and waits on this stage\'s gate.'],
     solution: { src: barTwo }, wrong: [{ src: barOnce }, { src: barTokens }] });
 
-  // ---- the guided tour -----------------------------------------------------------------------------------------
-  C.tour({
-    id: 'cls-tour', title: 'Tour: classic problems and concurrency bugs', blurb: 'The bounded buffer, readers and writers, the philosophers, barriers, real bugs and an event loop, in eight steps.',
-    steps: [
-      { route: 'part=classic', target: '#main', text: 'Part 8 of the catalogue: the classic synchronisation problems, the bugs that real concurrent programs have, and a server built without threads.' },
-      { route: 'topic=classic-buffer-sem', target: '#stageWrap', text: 'A bounded buffer: empty counts free slots, full counts items, and a mutex guards the indices. Each step says which semaphore changed and who woke.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=classic-buffer-cv', target: '#inputs', text: 'Choose a version here: with if instead of while, the model checker finds a consumer that wakes to an empty slot, and replays the schedule.' },
-      { route: 'topic=classic-rw-starve', target: '#stageWrap', text: 'Starvation made visible: the readers go round a cycle of states for ever while the writer never gets in.' },
-      { route: 'topic=classic-phil-deadlock', target: '#stageWrap', text: 'Three philosophers, each holding one fork and waiting for the next: the circle of waits that a deadlock needs.' },
-      { route: 'topic=classic-bug-deadlock', target: '#inputs', text: 'Two locks in opposite orders, and a wake-up signalled before anyone waits: two bugs, and their fixes beside them.' },
-      { route: 'learn', target: '[data-chapter="cls-buffer"]', text: 'The lessons and exercises of this part start here: semaphore traces, wait-for graphs, and C programs to fix, checked over many schedules.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'cls-course', title: 'Classic problems and concurrency bugs', blurb: 'All fifteen topics of part 8, from the bounded buffer to the event loop, with lessons and exercises on the way.',
@@ -508,7 +493,7 @@ int main(void) {
     for (const id of C.chapters.filter((ch) => ch.part === 'classic').flatMap((ch) => ch.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['cls-x-sem-buf', 'cls-x-out-slot', 'cls-x-buf-code', 'cls-x-cv-onecv', 'cls-x-rw-starve', 'cls-x-phil-ordered', 'cls-x-sem-barber', 'cls-x-out-cake', 'cls-x-ev-table', 'cls-x-ev-mean'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course cls-course', hash: 'course=cls-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part classic', hash: 'learn', ready: "document.querySelector('#learn-part-classic .learn-table')", sel: '#learn-part-classic' });
     for (const id of ['cls-ch-rwlock', 'cls-ch-barrier']) S.Checks.push({ group: 'learn', name: 'cls challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});

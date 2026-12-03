@@ -269,7 +269,7 @@ input[type="range"] { accent-color: var(--accent); }
   .scene-knobs { padding: 9px 14px; }
 }
 
-/* The app around the pictures, as in the sister tools: the topic player, lessons, exercises, courses, tours, the
+/* The app around the pictures, as in the sister tools: the topic player, lessons, exercises, the
    settings and author dialogs, and their phone and projector layouts. The top bar, buttons, dialogs and the stage
    are in styles.css. */
 html, body { min-height: 100%; }
@@ -478,9 +478,6 @@ a.btn.primary { color: var(--accent-text); }
 .learn-sum { display: grid; grid-template-columns: auto minmax(80px, 200px); gap: 4px 12px; align-items: center; margin: 6px 0 4px; font-size: 14px; color: var(--muted); max-width: 420px; }
 .learn-sum b { color: var(--text); }
 .learn-sum .fc-bar { margin: 0; }
-.tour-list { display: flex; gap: 8px; flex-wrap: wrap; }
-.tour-list .chip { display: inline-flex; gap: 6px; align-items: center; }
-.tour-list .chip svg { width: 15px; height: 15px; }
 .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 10px; }
 .chap-card { padding: 14px 16px; }
 .chap-card h3 { margin: 0 0 2px; font-size: 16px; }
@@ -585,12 +582,6 @@ a.btn.primary { color: var(--accent-text); }
 .cs-dot.done { background: var(--good); border-color: var(--good); }
 .cs-dot.on { border-color: var(--accent); background: var(--accent); transform: scale(1.25); }
 .course-nav { display: flex; gap: 8px; }
-.tour { position: fixed; z-index: 95; width: min(360px, calc(100vw - 24px)); background: var(--surface); border: 2px solid var(--accent); border-radius: 14px; box-shadow: var(--shadow-lg); padding: 12px 14px; }
-.tour-k { font-size: 12px; color: var(--muted); font-weight: 700; padding-right: 30px; }
-.tour-t { margin: 6px 0 10px; line-height: 1.5; }
-.tour-b { display: flex; gap: 8px; justify-content: flex-end; }
-.tour-x { position: absolute; right: 6px; top: 6px; width: 30px; height: 30px; }
-.tour-hi { outline: 3px solid var(--hot) !important; outline-offset: 3px; border-radius: 10px; transition: outline-color .2s; }
 :root[data-projector="on"] .work { grid-template-columns: minmax(0, 1fr) 460px; }
 :root[data-projector="on"] .topic .stage-wrap { height: clamp(380px, 68vh, 1000px); }
 :root[data-projector="on"] .ls-fig .stage-wrap, :root[data-projector="on"] .run-player .stage-wrap, :root[data-projector="on"] .cmp-player .stage-wrap { height: 52vh; }
@@ -718,6 +709,46 @@ a.topic-link { font-weight: 600; text-decoration-thickness: 1px; text-underline-
 .tool-card.soon:hover { border-color: var(--border); }
 .tool-card .soon-tag { display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
 a.tool-card { color: inherit; text-decoration: none; }
+
+/* Learn: one curated table per chapter, and the learning bar */
+.part-head .part-n { margin-left: auto; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.part-start { margin: 0 0 10px; }
+.learn-chapter { padding: 0; margin: 0 0 14px; overflow: hidden; }
+.lc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.lc-head h3 { margin: 0; font-size: 15px; }
+.lc-head .lc-n { margin-left: auto; color: var(--muted); font-size: 12.5px; }
+.lc-head .fc-bar { flex: 0 0 110px; margin: 0; }
+.lc-blurb { margin: 8px 14px 0; font-size: 13px; }
+.learn-table { list-style: none; margin: 0; padding: 4px 0; counter-reset: lt; }
+.learn-table li { display: grid; grid-template-columns: 26px 92px 1fr auto; gap: 4px 10px; align-items: start; padding: 7px 14px; border-top: 1px solid var(--border); font-size: 14px; }
+.learn-table li:first-child { border-top: 0; }
+.learn-table .lt-mark { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border); display: grid; place-items: center; margin-top: 1px; }
+.learn-table li.done .lt-mark { background: var(--good); border-color: var(--good); color: #fff; }
+.learn-table .lt-mark svg { width: 12px; height: 12px; }
+.learn-table .lt-kind { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-top: 2px; }
+.learn-table .lt-kind svg { width: 13px; height: 13px; }
+.learn-table .lt-main a { color: var(--text); font-weight: 560; text-decoration: none; }
+.learn-table .lt-main a:hover { color: var(--accent); text-decoration: underline; }
+.learn-table li.done .lt-main a { color: var(--muted); }
+.learn-table .lt-main p { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.learn-table .lt-meta { color: var(--muted); font-size: 12px; white-space: nowrap; margin-top: 2px; }
+.learn-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 10px 14px; margin: 0 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.learn-bar .lb-where { flex: 1 1 320px; min-width: 0; }
+.learn-bar .lb-top { font-size: 13px; }
+.learn-bar .lb-top a { color: var(--accent); }
+.learn-bar .lb-sub { font-size: 12.5px; margin-top: 2px; }
+.learn-bar .lb-note { margin: 4px 0 0; font-size: 13.5px; }
+.learn-bar .lb-nav { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.learn-bar .lb-done { display: inline-flex; align-items: center; gap: 4px; color: var(--good); font-weight: 650; font-size: 13px; }
+.learn-bar .lb-done svg { width: 15px; height: 15px; }
+@media (max-width: 600px) {
+  .learn-table li { grid-template-columns: 22px 1fr auto; }
+  .learn-table .lt-kind { grid-column: 2; grid-row: 2; }
+  .learn-table .lt-main { grid-column: 2; grid-row: 1; }
+  .learn-table .lt-meta { grid-column: 3; grid-row: 1; }
+  .lc-head .lc-n { margin-left: 0; } .lc-head .fc-bar { flex: 1 1 100%; }
+  .learn-bar .lb-nav { margin-left: 0; width: 100%; justify-content: flex-end; }
+}
 
 /* The Challenges pages: the list of cards with goals and medals, a challenge's story, its workspace and the scored result. */
 .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; margin-top: 16px; }
@@ -54103,23 +54134,21 @@ int main(void) {
 })(globalThis.Proses = globalThis.Proses || {});
 
 // ==== app/content.js ====
-// The content registry: chapters, lessons, exercises, tours, courses and challenges. Content files (src/content/*.js)
-// load after the app's scripts and call these to register what they hold; the lesson, exercise, tour and course
+// The content registry: chapters, lessons, exercises, courses and challenges. Content files (src/content/*.js)
+// load after the app's scripts and call these to register what they hold; the lesson, exercise and course
 // views read it back. Nothing here touches the page, so a checker can load it in node.
 //
 //   S.Content.chapter({id, part, n, title, blurb})                 part: one of S.parts' ids (processes, scheduling, ...); n orders chapters
 //   S.Content.lesson({id, chapter, title, minutes, summary, blocks: [...]})   blocks: see src/app/lessons.js
 //   S.Content.exercise({id, chapter, title, level: 1..3, kind, text, hints: [3], solution, wrong: [...], ...})
 //                                                                  kinds and their fields: src/app/check-basic.js
-//   S.Content.tour({id, title, blurb, steps: [{route, target, text, before(app), lab, setup}]})   lab: open that lab set
-//                                                                  up with setup (S.Labs.preset) when the step lands
 //   S.Content.course({id, title, blurb, steps: ['topic-id' | {topic, note} | {lesson} | {exercise}]})
 //   S.Content.challenge({id, n, title, level, kind, story, task, metric, metricName, higher, target, marks, limits,
 //                        hints: [3], solution, wrong, sample})   a challenge: see src/app/challenges-core.js
 (function (S) {
   'use strict';
   if (S.Content) return;
-  const C = (S.Content = { chapters: [], lessons: new Map(), exercises: new Map(), tours: new Map(), courses: new Map(), challenges: new Map(), errors: [] });
+  const C = (S.Content = { chapters: [], lessons: new Map(), exercises: new Map(), courses: new Map(), challenges: new Map(), errors: [] });
   const fail = (msg) => { C.errors.push(msg); };
   const need = (o, what, ...keys) => { for (const k of keys) if (o[k] === undefined || o[k] === null || o[k] === '') { fail(what + ' ' + (o.id || '?') + ' has no ' + k); return false; } return true; };
 
@@ -54145,7 +54174,6 @@ int main(void) {
   };
   C.lesson = add(C.lessons, 'lessons', 'lesson');
   C.exercise = add(C.exercises, 'exercises', 'exercise');
-  C.tour = (t) => { if (need(t, 'tour', 'id', 'title', 'steps')) C.tours.set(t.id, t); return t; };
   C.course = (c) => { if (need(c, 'course', 'id', 'title', 'steps')) C.courses.set(c.id, c); return c; };
   C.challenge = (x) => {
     if (!need(x, 'challenge', 'id', 'title', 'kind', 'story', 'target')) return null;
@@ -54168,102 +54196,24 @@ int main(void) {
   if (!S.Checks || S.Checks.some((c) => c.group === 'learn')) return;
   S.Checks.push({ group: 'topics', name: 'topics catalogue', hash: 'topics', ready: "document.querySelector('#topicsView')", sel: '#main' });
   S.Checks.push({ group: 'learn', name: 'learn list', hash: 'learn', ready: "document.querySelector('#learnView')", sel: '#main' });
-  S.Checks.push({ group: 'courses', name: 'courses list', hash: 'courses', ready: "document.querySelector('#coursesView')", sel: '#main' });
+  S.Checks.push({ group: 'learn', name: 'learn catalogue', hash: 'learn', ready: "document.querySelector('.learn-table')", sel: '#main' });
 })(globalThis.Proses = globalThis.Proses || {});
 
 // ==== app/courses.js ====
-// Courses: ordered paths through the topics (and lessons and exercises), each step with a word on what
-// to look for. #courses lists them with progress, #course=id shows one, and #course=id/k opens step k
-// with a strip above it that tells where you are and leads on. Courses are registered with
-// S.Content.course({id, title, blurb, steps}) by the content files.
+// Courses used to be ordered paths through each part. Learn now lists every topic, lesson and exercise in one curated
+// order (learn-order.js), and the course steps live on there as its notes and ordering hints. Old links still work:
+// #courses and #course=id open Learn; #course=id/k opens that step of the old path, walking Learn's order from there.
 (function (S) {
   'use strict';
-  const { h, icon } = S.UI;
-  const C = () => S.Content;
-
-  const steps = (c) => c.steps.map((s) => C().stepOf(s)).filter((st) => C().stepExists(st));
-  const titleOf = (st) => (st.type === 'topic' ? S.byId(st.id).title : st.type === 'lesson' ? C().lessons.get(st.id).title : C().exercises.get(st.id).title);
-  const isDone = (app, st) => (st.type === 'topic' ? S.Learner.done.has(st.id) : S.Learn ? S.Learn.isDone(st.type, st.id) : false);
-  const ICON = { topic: 'watch', lesson: 'book', exercise: 'edit' };
-  const KIND = { topic: 'Topic', lesson: 'Lesson', exercise: 'Exercise' };
-
-  S.Courses = {
-    steps,
-    open(app, main, arg) {
-      app = S.Learner || app;
-      if (!arg) return this.list(app, main);
-      const [cid, ks] = arg.split('/');
-      const c = C() && C().courses.get(cid);
-      if (!c) { this.list(app, main, 'There is no course called "' + cid + '".'); return { dispose() {} }; }
-      const st = steps(c);
-      if (ks === undefined || !st.length) return this.overview(app, main, c, st);
-      const k = Math.max(0, Math.min(st.length - 1, +ks || 0));
-      return this.step(app, main, c, st, k);
-    },
-    list(app, main, notice) {
-      document.title = 'Courses · Proses';
-      const box = h('div.home', { id: 'coursesView' });
-      if (notice) box.appendChild(h('div.notice', icon('info'), h('span', notice)));
-      box.append(h('h1.page-title', 'Courses'), h('p.lead', 'Topics, lessons and exercises in an order that builds up, with a word on what to look for in each. Your progress is kept in this browser.'));
-      const grid = h('div.fam-grid');
-      for (const c of (C() ? [...C().courses.values()] : [])) {
-        const st = steps(c);
-        if (!st.length) continue;
-        const done = st.filter((s) => isDone(app, s)).length;
-        const card = h('button.fam-card.course-card', { type: 'button', dataset: { course: c.id } },
-          h('div.fc-art.course-art', icon('route')),
-          h('div.fc-body', h('h3', c.title), h('p', c.blurb || ''), h('span.n', done + ' of ' + st.length + ' steps done'), h('span.fc-bar', h('i', { style: { width: Math.round((100 * done) / st.length) + '%' } }))));
-        card.addEventListener('click', () => { location.hash = 'course=' + c.id; });
-        grid.appendChild(card);
-      }
-      if (grid.children.length) box.appendChild(grid);
-      else box.appendChild(S.UI.empty('route', 'No courses yet', 'Courses are guided paths through the topics; they are being written. Meanwhile, every topic is in the catalogue.', [{ label: 'Browse the topics', icon: 'library', action: () => { location.hash = 'topics'; } }]));
-      main.appendChild(box);
-      return { dispose() {} };
-    },
-    overview(app, main, c, st) {
-      document.title = c.title + ' · Courses · Proses';
-      const box = h('div.home.course', { id: 'courseView' });
-      const next = st.findIndex((s) => !isDone(app, s));
-      const start = h('button.btn.primary', { type: 'button', id: 'courseStart', disabled: !st.length }, icon('run'), next === 0 ? 'Start' : next < 0 ? 'Start again' : 'Continue with step ' + (next + 1));
-      start.addEventListener('click', () => { location.hash = 'course=' + c.id + '/' + Math.max(0, next); });
-      box.append(h('div.crumbs', h('a', { href: '#courses' }, 'Courses')), h('h1.page-title', c.title), h('p.lead', c.blurb || ''), start);
-      if (!st.length) box.appendChild(S.UI.empty('route', 'This course is empty', 'None of its steps is in this build yet.'));
-      const ol = h('ol.course-steps');
-      st.forEach((s, k) => {
-        const d = isDone(app, s);
-        ol.appendChild(h('li' + (d ? '.done' : ''), h('span.cs-kind', icon(ICON[s.type]), KIND[s.type]), h('div', h('a', { href: '#course=' + c.id + '/' + k }, titleOf(s)), d ? h('span.done', { title: 'Done' }, ' ✓') : null, s.note ? h('p', s.note) : null)));
-      });
-      box.appendChild(ol);
-      main.appendChild(box);
-      return { dispose() {} };
-    },
-    step(app, main, c, st, k) {
-      const s = st[k];
-      // the step itself, opened the usual way, with the strip put above it
-      let page = null;
-      if (s.type === 'topic') { const p = S.openTopic(main, S.byId(s.id)); page = { player: p, players: [p], dispose() { p.dispose(); } }; }
-      else page = S.Learn.open(app, main, (s.type === 'lesson' ? 'lesson=' : 'exercise=') + s.id, { inCourse: true });
-      const prev = h('button.btn', { type: 'button', id: 'coursePrev', disabled: k === 0 }, icon('stepBack'), 'Back');
-      prev.addEventListener('click', () => { location.hash = 'course=' + c.id + '/' + (k - 1); });
-      const last = k === st.length - 1;
-      const next = h('button.btn.primary', { type: 'button', id: 'courseNext' }, last ? 'Finish' : 'Next', icon(last ? 'check' : 'stepOver'));
-      next.addEventListener('click', () => { location.hash = last ? 'course=' + c.id : 'course=' + c.id + '/' + (k + 1); });
-      const dots = h('div.cs-dots', { 'aria-label': 'Steps of the course' }, ...st.map((x, i) => h('a.cs-dot' + (i === k ? '.on' : '') + (isDone(app, x) ? '.done' : ''), { href: '#course=' + c.id + '/' + i, title: (i + 1) + '. ' + titleOf(x), 'aria-label': 'Step ' + (i + 1) + ': ' + titleOf(x), 'aria-current': i === k ? 'step' : null })));
-      const bar = h('div.course-strip', { id: 'courseStrip' },
-        h('div.cs-where', h('div.cs-top', h('a', { href: '#course=' + c.id }, c.title), h('span.muted', ' · step ' + (k + 1) + ' of ' + st.length + ' · ' + KIND[s.type].toLowerCase())), s.note ? h('p', s.note) : null, dots),
-        h('div.course-nav', prev, next));
-      main.insertBefore(bar, main.firstChild);
-      document.title = titleOf(s) + ' · ' + c.title + ' · Proses';
-      return page || { player: null, dispose() {} };
-    },
-  };
   S.Pages.register('courses', {
-    nav: 'courses',
+    nav: 'learn',
     open(app, main, rest) {
-      const arg = rest && rest !== 'courses' ? rest.replace(/^course[=/]/, '') : '';
-      const page = S.Courses.open(app, main, arg) || {};
-      return S.Learn ? S.Learn.page(page) : page;
+      const m = /^course[=/]([^/]+)\/(\d+)$/.exec(rest || '');
+      const c = m && S.Content && S.Content.courses.get(m[1]);
+      const s = c && c.steps[+m[2]] !== undefined ? S.Content.stepOf(c.steps[+m[2]]) : null;
+      const it = s && S.LearnOrder && S.LearnOrder.itemOf(s.type + '=' + s.id);
+      setTimeout(() => { if (it) S.LearnOrder.go(it); else location.replace('#learn'); }, 0);
+      return { dispose() {} };
     },
   });
 })(globalThis.Proses = globalThis.Proses || {});
@@ -68338,12 +68288,159 @@ int main(void) {
   }
 })(globalThis.Proses = globalThis.Proses || {});
 
+// ==== app/learn-order.js ====
+// Learn's one curated order: every topic, lesson and exercise of a part, chapter by chapter, and the learning bar
+// that walks it. The order is derived from the content itself: each lesson's embedded topics come just before the
+// lesson, and each exercise follows the step it was written for (the hand-written course steps first, then the lesson
+// that links it, else the chapter's end). The one-line notes of the old course steps ride along as hints.
+// A student who starts from the Learn page walks with a bar on top (step k of n, Skip, and Next once the step is done);
+// arriving any other way (the Topics tab, a deep link) opens the plain page.
+(function (S) {
+  'use strict';
+  const { h, icon } = S.UI;
+  const C = () => S.Content;
+  const KIND = { topic: 'Topic', lesson: 'Lesson', exercise: 'Exercise' };
+  const ICON = { topic: 'watch', lesson: 'book', exercise: 'edit' };
+  const key = (type, id) => type + ':' + id;
+  const FLOW = 'proses.learnFlow';
+
+  let built = null;
+  function build() {
+    if (built) return built;
+    const c = C(); if (!c) return (built = { parts: [], flat: [], at: new Map() });
+    const topicIds = new Set((S.topics || []).map((t) => t.id));
+    const partOfTopic = (id) => { const t = S.byId(id), f = t && (S.families || []).find((x) => x.id === t.family); return f ? f.part : null; };
+    // the old course steps: notes, and what each exercise / topic followed
+    const note = new Map(), after = new Map();
+    for (const co of c.courses.values()) {
+      let prev = null;
+      for (const s of co.steps.map(c.stepOf)) {
+        const k = key(s.type, s.id);
+        if (s.note && !note.has(k)) note.set(k, s.note);
+        if (prev && !after.has(k)) after.set(k, prev);
+        prev = k;
+      }
+    }
+    const topicsIn = (lesson) => {
+      const js = JSON.stringify(lesson.blocks || []), hits = [];
+      for (const m of js.matchAll(/"([a-z0-9][a-z0-9-]*)"/g)) if (topicIds.has(m[1]) && !hits.includes(m[1])) hits.push(m[1]);
+      return hits;
+    };
+    const exercisesIn = (lesson) => (lesson.blocks || []).filter((b) => b && b.exercise).map((b) => b.exercise);
+    const seenTopic = new Set(), parts = [];
+    for (const part of S.parts || []) {
+      const chs = c.chapters.filter((ch) => ch.part === part.id && (ch.lessons.length || ch.exercises.length));
+      const out = [];
+      for (const ch of chs) {
+        const seq = [];
+        for (const lid of ch.lessons) {
+          const l = c.lessons.get(lid); if (!l) continue;
+          for (const t of topicsIn(l)) if (!seenTopic.has(t) && partOfTopic(t) === part.id) { seenTopic.add(t); seq.push(key('topic', t)); }
+          seq.push(key('lesson', lid));
+        }
+        // a topic anchor that a lesson of this chapter explains moves to just after that lesson
+        const lessonFor = new Map();
+        for (const lid of ch.lessons) { const l = c.lessons.get(lid); if (l) for (const t of topicsIn(l)) if (!lessonFor.has(t)) lessonFor.set(t, key('lesson', lid)); }
+        const linkedBy = new Map();
+        for (const lid of ch.lessons) { const l = c.lessons.get(lid); if (l) for (const x of exercisesIn(l)) if (!linkedBy.has(x)) linkedBy.set(x, key('lesson', lid)); }
+        const tail = [];
+        for (const xid of ch.exercises) {
+          const k = key('exercise', xid);
+          let a = after.get(k);
+          if (a && a.startsWith('topic:') && lessonFor.has(a.slice(6))) a = lessonFor.get(a.slice(6));
+          if (!a || !seq.includes(a)) a = linkedBy.get(xid);
+          if (!a || !seq.includes(a)) { tail.push(k); continue; }
+          let i = seq.indexOf(a) + 1;
+          while (i < seq.length && seq[i].startsWith('exercise:')) i++;   // after exercises already placed there
+          seq.splice(i, 0, k);
+        }
+        seq.push(...tail);
+        out.push({ ch, keys: seq });
+      }
+      // topics of the part no lesson embeds: after the step the old course put them after, else the part's end
+      const orphans = (S.topics || []).filter((t) => partOfTopic(t.id) === part.id && !seenTopic.has(t.id)).map((t) => t.id);
+      for (const t of orphans) {
+        seenTopic.add(t);
+        const k = key('topic', t), a = after.get(k), home = a && out.find((o) => o.keys.includes(a));
+        if (home) home.keys.splice(home.keys.indexOf(a) + 1, 0, k);
+        else if (out.length) out[out.length - 1].keys.push(k);
+      }
+      if (out.length) parts.push({ part, chapters: out });
+    }
+    const flat = [], at = new Map();
+    for (const p of parts) for (const o of p.chapters) {
+      o.items = o.keys.map((k) => { const [type, id] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)]; return { type, id, note: note.get(k) || '', part: p.part, ch: o.ch }; });
+      o.items.forEach((it, j) => { it.pos = j; it.of = o.items.length; it.i = flat.length; at.set(key(it.type, it.id), it); flat.push(it); });
+    }
+    return (built = { parts, flat, at });
+  }
+
+  const titleOf = (it) => (it.type === 'topic' ? (S.byId(it.id) || {}).title : it.type === 'lesson' ? (C().lessons.get(it.id) || {}).title : (C().exercises.get(it.id) || {}).title) || it.id;
+  const isDone = (it) => (it.type === 'topic' ? !!(S.Learner && S.Learner.done.has(it.id)) : S.Learn ? S.Learn.isDone(it.type, it.id) : false);
+  const hashOf = (it) => (it.type === 'topic' ? 'topic=' + it.id : it.type + '=' + it.id);
+  const itemOf = (hash) => {
+    const m = /^(topic|lesson|exercise)[=/]([a-z0-9][a-z0-9-]*)/i.exec(hash || '');
+    return m ? build().at.get(key(m[1].toLowerCase(), m[2])) || null : null;
+  };
+  const flowOn = () => { try { return sessionStorage.getItem(FLOW) === '1'; } catch (e) { return false; } };
+  const setFlow = (on) => { try { on ? sessionStorage.setItem(FLOW, '1') : sessionStorage.removeItem(FLOW); } catch (e) { /* private mode */ } };
+
+  S.LearnOrder = {
+    build, titleOf, isDone, hashOf, itemOf, KIND, ICON,
+    /** Open a step from the Learn page (or from the bar): the bar comes along. */
+    go(it) { setFlow(true); location.hash = hashOf(it); },
+    chapterDone: (o) => o.items.filter(isDone).length,
+  };
+
+  S.LearnFlow = {
+    active: () => flowOn(),
+    /** After every route: keep the bar on Learn's own steps while walking; drop it on any other page. */
+    after(app, main, hash, pageId) {
+      const it = itemOf(hash);
+      if (!it) { if (pageId !== 'learn') setFlow(false); return; }
+      if (!flowOn()) return;
+      const bar = h('div.learn-bar', { id: 'learnBar' });
+      const draw = () => {
+        bar.innerHTML = '';
+        const o = build().parts.find((p) => p.part === it.part).chapters.find((x) => x.ch === it.ch);
+        const next = build().flat[it.i + 1] || null, done = isDone(it);
+        const where = h('div.lb-where',
+          h('div.lb-top', h('a', { href: '#learn', id: 'learnBarHome' }, 'Learn'), ' › Part ' + it.part.n + ': ' + it.part.title + ' › ' + it.ch.title),
+          h('div.lb-sub.muted', KIND[it.type] + ' · step ' + (it.pos + 1) + ' of ' + it.of + ' · ' + S.LearnOrder.chapterDone(o) + ' of ' + it.of + ' done in this chapter'),
+          it.note ? h('p.lb-note', it.note) : null);
+        const nav = h('div.lb-nav');
+        if (done) nav.appendChild(h('span.lb-done', icon('check'), 'Done'));
+        if (next) {
+          const b = h('button.btn' + (done ? '.primary' : ''), { type: 'button', id: done ? 'learnNext' : 'learnSkip' },
+            done ? h('span', 'Next: ' + titleOf(next)) : h('span', 'Skip'), icon('stepOver'));
+          b.addEventListener('click', () => S.LearnOrder.go(next));
+          nav.appendChild(b);
+        } else {
+          const b = h('a.btn' + (done ? '.primary' : ''), { href: '#learn', id: 'learnFinish' }, done ? 'Back to Learn' : 'Skip to Learn');
+          nav.appendChild(b);
+        }
+        bar.append(where, nav);
+      };
+      draw();
+      const onDone = () => draw();
+      window.addEventListener('proses-done', onDone);
+      main.insertBefore(bar, main.firstChild);
+      const page = app.page || {}, d = page.dispose;
+      page.dispose = function () { window.removeEventListener('proses-done', onDone); if (d) d.call(page); };
+      app.page = page;
+    },
+  };
+
+  // every way a step gets done tells the bar (app.markDone for topics, S.Learn's mark for lessons and exercises)
+  const ping = () => { try { window.dispatchEvent(new Event('proses-done')); } catch (e) { /* no window */ } };
+  S.LearnFlow.ping = ping;
+})(globalThis.Proses = globalThis.Proses || {});
+
 // ==== app/lessons.js ====
-// Lessons, exercises and tours. #learn lists the chapters of every part with their lessons and exercises (and
+// Lessons and exercises. #learn lists the chapters of every part with their lessons and exercises (and
 // progress); #lesson=id reads a lesson, whose blocks may hold a live topic player or a scene of the demo page;
 // #exercise=id sets an exercise with the answer area its kind needs, checks the answer with S.Check (a kind may
-// check asynchronously, in a worker), and gives hints one at a time; #tour=id starts a
-// guided tour.
+// check asynchronously, in a worker), and gives hints one at a time. (Old #tour= links open Learn.)
 //
 // Lesson blocks (a lesson's blocks: [...]):
 //   'text' or {p}            a paragraph, with `code`, **bold**, *italic* and [links](#topic=aes-round)
@@ -68367,9 +68464,11 @@ int main(void) {
   const LEVEL = ['', 'easy', 'medium', 'hard'];
 
   // ---- progress, kept in this browser --------------------------------------------------------------------
-  const prog = () => Object.assign({ read: {}, solved: {}, hints: {}, drafts: {}, tours: {} }, store.get('learn', {}));
+  const prog = () => Object.assign({ read: {}, solved: {}, hints: {}, drafts: {} }, store.get('learn', {}));
   const saveProg = (p) => store.set('learn', p);
-  const mark = (kind, id) => { const p = prog(); p[kind][id] = Date.now(); saveProg(p); };
+  const mark = (kind, id) => { const p = prog(); p[kind][id] = Date.now(); saveProg(p); if (S.LearnFlow && S.LearnFlow.ping) S.LearnFlow.ping(); };
+  // walking Learn's order (the learning bar is on top): a page leaves the moving on to the bar
+  const inFlow = (opts) => !!(opts.inCourse || (S.LearnFlow && S.LearnFlow.active()));
 
   const L = (S.Learn = {
     answerKinds: {},
@@ -68379,7 +68478,6 @@ int main(void) {
       app = S.Learner || app;
       if (hash.startsWith('lesson=')) return lessonPage(app, main, hash.slice(7), opts || {});
       if (hash.startsWith('exercise=')) return exercisePage(app, main, hash.slice(9), opts || {});
-      if (hash.startsWith('tour=')) { const id = hash.slice(5); setTimeout(() => S.Tour.start(id), 0); return listPage(app, main); }
       return listPage(app, main);
     },
   });
@@ -68401,26 +68499,39 @@ int main(void) {
       return { dispose() {} };
     }
     box.appendChild(h('p.lead', 'Lessons explain each idea with pictures that run on real values; exercises are checked the moment you answer, from a schedule worked out by hand to a page walk or a program\'s possible outputs, with hints when you are stuck. Your progress stays in this browser.'));
-    box.appendChild(h('div.learn-sum', h('div', h('b', rd + ' of ' + nl), ' lessons read'), h('div.fc-bar', h('i', { style: { width: (nl ? Math.round((100 * rd) / nl) : 0) + '%' } })), h('div', h('b', sv + ' of ' + nx), ' exercises solved'), h('div.fc-bar', h('i', { style: { width: (nx ? Math.round((100 * sv) / nx) : 0) + '%' } }))));
-    if (C().tours.size) {
-      const tours = h('div.tour-list');
-      for (const t of C().tours.values()) { const b = h('button.chip', { type: 'button', dataset: { tour: t.id } }, icon('flag'), t.title, p.tours[t.id] ? ' ✓' : ''); b.addEventListener('click', () => S.Tour.start(t.id)); tours.appendChild(b); }
-      box.append(h('h2.sub-title', 'Guided tours'), tours);
-    }
-    for (const part of S.parts) {
-      const mine = chs.filter((c) => c.part === part.id);
-      if (!mine.length) continue;
-      const sec = h('section.part', h('div.part-head', h('span.num', String(part.n)), h('h2', part.title)));
-      const grid = h('div.chap-grid');
-      for (const ch of mine) {
-        const card = h('div.card.chap-card', { dataset: { chapter: ch.id } }, h('h3', ch.title), ch.blurb ? h('p.muted', ch.blurb) : null);
-        const list = h('ul.chap-items');
-        for (const id of ch.lessons) { const l = C().lessons.get(id); list.appendChild(h('li' + (p.read[id] ? '.done' : ''), h('a', { href: '#lesson=' + id }, icon('book'), h('span', l.title)), l.minutes ? h('span.meta', l.minutes + ' min') : null, p.read[id] ? h('span.ok', { title: 'Read' }, '✓') : null)); }
-        for (const id of ch.exercises) { const x = C().exercises.get(id); list.appendChild(h('li' + (p.solved[id] ? '.done' : ''), h('a', { href: '#exercise=' + id }, icon('edit'), h('span', x.title)), h('span.meta', { title: LEVEL[x.level || 1] }, '●'.repeat(x.level || 1)), p.solved[id] ? h('span.ok', { title: 'Solved' }, '✓') : null)); }
-        card.appendChild(list);
-        grid.appendChild(card);
+    { const O = S.LearnOrder.build(), n = O.flat.length, d = O.flat.filter(S.LearnOrder.isDone).length;
+      box.appendChild(h('div.learn-sum', h('div', h('b', d + ' of ' + n), ' steps done: topics, lessons and exercises'), h('div.fc-bar', h('i', { style: { width: (n ? Math.round((100 * d) / n) : 0) + '%' } })))); }
+    // Everything, in one curated order: per part, a table per chapter of its topics, lessons and exercises, each
+    // with a done mark and the word on what to look for; totals on top. Starting a step walks on with the learning bar.
+    const O = S.LearnOrder.build();
+    const go = (it) => (e) => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); S.LearnOrder.go(it); };
+    const meta = (it) => (it.type === 'lesson' ? (C().lessons.get(it.id).minutes ? C().lessons.get(it.id).minutes + ' min' : '') : it.type === 'exercise' ? LEVEL[C().exercises.get(it.id).level || 1] : '');
+    for (const P of O.parts) {
+      const all = P.chapters.flatMap((o) => o.items), pd = all.filter(S.LearnOrder.isDone).length;
+      const firstOpen = all.find((it) => !S.LearnOrder.isDone(it));
+      const sec = h('section.part', { id: 'learn-part-' + P.part.id },
+        h('div.part-head', h('span.num', String(P.part.n)), h('h2', P.part.title), h('span.part-n', pd + ' of ' + all.length + ' done')));
+      if (firstOpen) {
+        const start = h('a.btn.small' + (pd ? '' : '.primary'), { href: '#' + S.LearnOrder.hashOf(firstOpen), dataset: { start: P.part.id } }, icon('run'),
+          pd ? 'Continue: ' + S.LearnOrder.titleOf(firstOpen) : 'Start this part');
+        start.addEventListener('click', go(firstOpen));
+        sec.appendChild(h('div.part-start', start));
       }
-      sec.appendChild(grid);
+      for (const o of P.chapters) {
+        const cd = S.LearnOrder.chapterDone(o);
+        const table = h('ol.learn-table', { dataset: { chapter: o.ch.id } });
+        for (const it of o.items) {
+          const d = S.LearnOrder.isDone(it);
+          const a = h('a', { href: '#' + S.LearnOrder.hashOf(it) }, S.LearnOrder.titleOf(it)); a.addEventListener('click', go(it));
+          table.appendChild(h('li' + (d ? '.done' : ''), { dataset: { kind: it.type, id: it.id } },
+            h('span.lt-mark', { title: d ? 'Done' : 'Not done yet', 'aria-label': d ? 'Done' : 'Not done' }, d ? icon('check') : ''),
+            h('span.lt-kind', icon(S.LearnOrder.ICON[it.type]), S.LearnOrder.KIND[it.type]),
+            h('div.lt-main', a, it.note && it.note.replace(/\.$/, '').toLowerCase() !== S.LearnOrder.titleOf(it).toLowerCase() ? h('p', it.note) : null),
+            h('span.lt-meta', meta(it))));
+        }
+        sec.appendChild(h('div.card.learn-chapter', h('div.lc-head', h('h3', o.ch.title), h('span.lc-n', cd + ' of ' + o.items.length + ' done'),
+          h('span.fc-bar', h('i', { style: { width: Math.round((100 * cd) / o.items.length) + '%' } }))), o.ch.blurb ? h('p.muted.lc-blurb', o.ch.blurb) : null, table));
+      }
       box.appendChild(sec);
     }
     main.appendChild(box);
@@ -68443,7 +68554,7 @@ int main(void) {
     // previous / done
     const ch = C().chapterOf(l), ids = ch ? ch.lessons : [], k = ids.indexOf(id);
     const nav = h('div.ls-nav');
-    if (!opts.inCourse) {
+    if (!inFlow(opts)) {
       nav.appendChild(k > 0 ? h('a.btn', { href: '#lesson=' + ids[k - 1] }, icon('stepBack'), 'Previous lesson') : h('span'));
       const done = h('button.btn.primary', { type: 'button', id: 'lessonDone' }, icon('check'), k + 1 < ids.length ? 'Done, next lesson' : 'Done');
       done.addEventListener('click', () => { mark('read', id); location.hash = k + 1 < ids.length ? 'lesson=' + ids[k + 1] : ch && ch.exercises.length ? 'exercise=' + ch.exercises[0] : 'learn'; });
@@ -68587,7 +68698,7 @@ int main(void) {
       if (r.ok) {
         mark('solved', id);
         const ch = C().chapterOf(x), ids = ch ? ch.exercises : [], k = ids.indexOf(id);
-        if (!opts.inCourse && k + 1 < ids.length) result.appendChild(h('a.btn.small.primary', { href: '#exercise=' + ids[k + 1], id: 'btnNextEx' }, 'Next exercise', icon('stepOver')));
+        if (!inFlow(opts) && k + 1 < ids.length) result.appendChild(h('a.btn.small.primary', { href: '#exercise=' + ids[k + 1], id: 'btnNextEx' }, 'Next exercise', icon('stepOver')));
       }
     });
     box.appendChild(h('div.ex-tools', check, hintBtn, h('a.btn.ghost', { href: '#learn' }, 'All exercises')));
@@ -68662,75 +68773,6 @@ int main(void) {
     return { get: () => null };
   }
 
-  // ---- guided tours -------------------------------------------------------------------------------------------
-  S.Tour = {
-    active: null,
-    start(id) {
-      const t = C() && C().tours.get(id);
-      if (!t) { S.UI.toast('There is no tour called ' + id + '.', 'err'); return; }
-      this.close();
-      this.active = { t, i: 0 };
-      this.show();
-    },
-    close() {
-      if (this.box) this.box.remove();
-      this.box = null;
-      document.querySelectorAll('.tour-hi').forEach((e) => e.classList.remove('tour-hi'));
-      document.removeEventListener('keydown', this.onKey, true);
-      this.active = null;
-    },
-    onRoute() { /* a tour that changes the route waits for the page in show() */ },
-    async show() {
-      const a = this.active;
-      if (!a) return;
-      const st = a.t.steps[a.i];
-      // a step {lab: id, setup: values} opens that lab set up so (route defaults to the lab's page); the preset is
-      // taken when the lab opens, so the page opens again even when the tour is already on it
-      if (st.lab !== undefined && S.Labs && S.Labs.get(st.lab)) {
-        if (st.setup) S.Labs.preset(st.lab, st.setup);
-        const to = st.route !== undefined ? st.route : 'labs/' + st.lab;
-        window.__prosesReady = false;
-        if (location.hash.replace(/^#/, '') === to) S.app.route(); else location.hash = to;
-        for (let k = 0; k < 80 && !window.__prosesReady; k++) await new Promise((r) => setTimeout(r, 50));
-        await new Promise((r) => setTimeout(r, 120));
-      } else if (st.route !== undefined && location.hash.replace(/^#/, '') !== st.route) { location.hash = st.route; await new Promise((r) => setTimeout(r, 120)); }
-      if (st.before) { try { st.before(S.app); } catch (e) { /* the step still shows */ } }
-      let target = null;
-      for (let k = 0; k < 30 && st.target && !(target = document.querySelector(st.target)); k++) await new Promise((r) => setTimeout(r, 60));
-      if (this.active !== a) return;
-      if (this.box) this.box.remove();
-      document.querySelectorAll('.tour-hi').forEach((e) => e.classList.remove('tour-hi'));
-      if (target) { target.classList.add('tour-hi'); target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-      const last = a.i === a.t.steps.length - 1;
-      const back = h('button.btn.small', { type: 'button', id: 'tourBack', disabled: a.i === 0 }, 'Back');
-      const next = h('button.btn.small.primary', { type: 'button', id: 'tourNext' }, last ? 'Finish' : 'Next');
-      const close = h('button.icon-btn.tour-x', { type: 'button', id: 'tourClose', 'aria-label': 'Close the tour' }, icon('x'));
-      back.addEventListener('click', () => { a.i--; this.show(); });
-      next.addEventListener('click', () => { if (last) { const p = prog(); p.tours[a.t.id] = Date.now(); saveProg(p); this.close(); S.UI.toast('Tour finished.', 'ok', 2000); } else { a.i++; this.show(); } });
-      close.addEventListener('click', () => this.close());
-      this.box = h('div.tour', { role: 'dialog', 'aria-label': a.t.title, id: 'tourBox' },
-        h('div.tour-k', a.t.title + ' · ' + (a.i + 1) + ' of ' + a.t.steps.length), close,
-        h('div.tour-t', inline(st.text)), h('div.tour-b', back, next));
-      document.body.appendChild(this.box);
-      this.place(target);
-      this.onKey = this.onKey || ((e) => { if (!this.active || S.UI.anyModalOpen()) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close(); } });
-      document.addEventListener('keydown', this.onKey, true);
-      setTimeout(() => next.focus(), 30);
-    },
-    place(target) {
-      const b = this.box, bw = b.offsetWidth, bh = b.offsetHeight, W = innerWidth, H = innerHeight;
-      let x, y;
-      if (target) {
-        const r = target.getBoundingClientRect();
-        x = Math.min(W - bw - 12, Math.max(12, r.left));
-        y = r.bottom + 12;
-        if (y + bh > H - 12) y = r.top - bh - 12;
-        if (y < 12) y = Math.max(12, Math.min(H - bh - 12, r.top + 12));
-      } else { x = (W - bw) / 2; y = (H - bh) / 2; }
-      b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
-    },
-  };
-
   // ---- the Learn page ---------------------------------------------------------------------------------------
   /** the page object the app keeps: the keys go to the player last pointed at, a redraw redraws every figure */
   L.page = function (page) {
@@ -68750,7 +68792,7 @@ int main(void) {
   S.Pages.register('learn', {
     nav: 'learn',
     open(app, main, rest) {
-      const hash = !rest || rest === 'learn' ? '' : rest.replace(/^(lesson|exercise|tour)\//, '$1=');
+      const hash = !rest || rest === 'learn' ? '' : rest.replace(/^(lesson|exercise)\//, '$1=');
       return L.page(L.open(app, main, hash));
     },
   });
@@ -69057,13 +69099,13 @@ int main(void) {
 })();
 
 // ==== app/shell.js ====
-// The frame around Proses's pages, as in the sister tools: the sections of the top bar (Topics, Learn, Courses, Labs,
+// The frame around Proses's pages, as in the sister tools: the sections of the top bar (Topics, Learn, Labs,
 // Challenges), the home page, the settings dialog, About, share links (#share=code opens a shared lab setup or a
 // topic's input) and autosave. S.Shell holds it all; the app (app.js) calls it.
 (function (S) {
   'use strict';
   const { h, icon } = S.UI;
-  const NAV = [['topics', 'Topics', 'library'], ['learn', 'Learn', 'learn'], ['courses', 'Courses', 'route'], ['labs', 'Labs', 'chip'], ['challenges', 'Challenges', 'trophy']];
+  const NAV = [['topics', 'Topics', 'library'], ['learn', 'Learn', 'learn'], ['labs', 'Labs', 'chip'], ['challenges', 'Challenges', 'trophy']];
   // other names a link may use for a page
   const ALIAS = { topic: 'topics', part: 'topics', lesson: 'learn', exercise: 'learn', tour: 'learn', course: 'courses', challenge: 'challenges', scenes: 'demo', lab: 'labs' };
   const frame = () => document.getElementById('app') || document.body;
@@ -69840,7 +69882,7 @@ int main(void) {
     settingsDialog() { S.Shell.settings(this); }
     about() { S.Shell.about(this); }
     share(kind, data) { return S.Shell.share(kind, data); }
-    markDone(t) { if (S.Learner) S.Learner.markDone(t); }
+    markDone(t) { if (S.Learner) S.Learner.markDone(t); if (S.LearnFlow && S.LearnFlow.ping) S.LearnFlow.ping(); }
     pageOf(hash) { return S.Shell.pageOf(hash); }
     route() {
       let hash = '';
@@ -69864,6 +69906,7 @@ int main(void) {
         if (pg.wide) main.classList.add('wide');
         try { this.page = pg.open(this, main, rest) || {}; }
         catch (e) { main.innerHTML = ''; main.appendChild(S.UI.empty('warn', 'This page could not open', String(e.message || e))); if (typeof console !== 'undefined') console.error(e); }
+        if (S.LearnFlow) try { S.LearnFlow.after(this, main, hash, id); } catch (e) { if (typeof console !== 'undefined') console.error(e); }
         if (pg.title) document.title = pg.title + ' · Proses';
         if (!this.page || !this.page.async) requestAnimationFrame(() => { window.__prosesReady = true; });
         window.scrollTo(0, 0);
@@ -70535,21 +70578,6 @@ int main(void) {
     solution: { policy: 'rr', quantum: 3 },
     wrong: [{ policy: 'fcfs' }, { policy: 'rr', quantum: 1 }, { policy: 'rr', quantum: 8 }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'os-tour', title: 'Tour: what an operating system does', blurb: 'One CPU shared out, the mode bit, the trap path, a system call, the timer and the boot, in eight steps.',
-    steps: [
-      { route: 'part=intro', target: '#main', text: 'Part 1 of the catalogue: what the operating system gives every program, and the hardware that lets it stay in charge.' },
-      { route: 'topic=p01-cpu-share', target: '#stageWrap', text: 'Three programs share one CPU in slices. Below the real timeline, each program\'s own view: its work without a gap, though the wall clock says otherwise.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=p01-modes', target: '#inputs', text: 'Type a program for the toy CPU and choose the mode it starts in: a privileged instruction in user mode traps, the same one in kernel mode runs.' },
-      { route: 'topic=p01-trap', target: '#stageWrap', text: 'The one path every interrupt, exception and system call takes: the mode bit, the kernel stack, the trap frame, the trap table, and return-from-trap.' },
-      { route: 'topic=p01-syscall', target: '#stageWrap', text: 'A system call from the C library\'s wrapper to the kernel\'s table and back, with the result in rax, or −1 and errno.' },
-      { route: 'topic=p01-lde', target: '#stageWrap', text: 'Programs run straight on the CPU; the timer is how the kernel takes it back. Turn the timer off and watch a loop keep the CPU for ever.' },
-      { route: 'learn', target: '[data-chapter="os-what"]', text: 'The lessons and exercises of this part start here: schedules by hand, traps to classify, write calls to count, and C to write and check.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'os-course', title: 'What an operating system does', blurb: 'All thirteen topics of part 1, from one CPU shared out to the shapes a kernel can take, with lessons and exercises on the way.',
@@ -70591,7 +70619,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'intro').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['os-x-share-chart', 'os-x-slices', 'os-x-seats', 'os-x-code-report', 'os-x-roles', 'os-x-privileged', 'os-x-trap-frame', 'os-x-trap-count', 'os-x-errno', 'os-x-count-writes', 'os-x-code-one-write', 'os-x-structure-cost'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course os-course', hash: 'course=os-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part intro', hash: 'learn', ready: "document.querySelector('#learn-part-intro .learn-table')", sel: '#learn-part-intro' });
     S.Checks.push({ group: 'learn', name: 'os challenge os-ch-timer', hash: 'challenge/os-ch-timer', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -71253,21 +71281,6 @@ int main(void) {
     solution: { src: RUNNER },
     wrong: [{ src: STARTER }, { src: RUNNER.replace('    while (wait(NULL) > 0)\n        ;\n', '').replace('        while (waitpid(-1, NULL, WNOHANG) > 0)\n            ;\n', '') }, { src: RUNNER.replace('WEXITSTATUS(st) != 0)\n            printf("! %s exited with %d\\n", argv[0], WEXITSTATUS(st));', 'st != 0)\n            printf("! %s exited with %d\\n", argv[0], st);') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'proc-tour', title: 'Tour: processes', blurb: 'A program running, fork, exec and wait, zombies and orphans, and why a printf can print twice, in eight steps.',
-    steps: [
-      { route: 'part=processes', target: '#main', text: 'Part 2 of the catalogue: what a process is, how one is made from another, and what is left of it when it ends.' },
-      { route: 'topic=p02-layout', target: '#stageWrap', text: 'A process\'s address space as it runs: the stack grows down with each call, the heap grows up with each malloc.' },
-      { route: 'topic=p02-states', target: '#stageWrap', text: 'The state diagram, live: watch each process move between ready, running and blocked, and on to zombie.' },
-      { route: 'topic=p02-fork', target: '#btnPlay', text: 'fork returns twice. Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=p02-forktree', target: '#inputs', text: 'Choose a program and N: forks in a loop, a fan, a chain, fork() && fork(). The tree grows as the processes run.' },
-      { route: 'topic=p02-zombie', target: '#stageWrap', text: 'A zombie waits for its parent\'s wait; an orphan is adopted by init, which reaps it.' },
-      { route: 'topic=p02-stdio', target: '#stageWrap', text: 'stdout\'s buffer is copied by fork: switch stdout to a pipe and see a line printed twice.' },
-      { route: 'learn', target: '[data-chapter="proc-image"]', text: 'The lessons and exercises of this part start here: outputs of fork programs, process trees, status words, and C to write and check.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'proc-course', title: 'Processes', blurb: 'All twelve topics of part 2, from a program\'s address space to every order its processes can print in, with lessons and exercises on the way.',
@@ -71312,7 +71325,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'processes').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['proc-x-where', 'proc-x-switch-table', 'proc-x-beans', 'proc-x-fan-orders', 'proc-x-tree-parents', 'proc-x-code-run', 'proc-x-status', 'proc-x-family', 'proc-x-code-detach', 'proc-x-cow-count', 'proc-x-pipe-twice'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course proc-course', hash: 'course=proc-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part processes', hash: 'learn', ready: "document.querySelector('#learn-part-processes .learn-table')", sel: '#learn-part-processes' });
     S.Checks.push({ group: 'learn', name: 'proc challenge proc-ch-runner', hash: 'challenge/proc-ch-runner', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -72193,21 +72206,6 @@ int main(void) {
     solution: { src: SH2 },
     wrong: [{ src: SH1 }, { src: SH2.replace('    signal(SIGCHLD, reap);\n', '') }, { src: SH2.replace('    while (waitpid(-1, NULL, WNOHANG) > 0)\n        ;', '    while (wait(NULL) > 0)\n        ;') }, { src: SH2.replace('    while (waitpid(-1, NULL, WNOHANG) > 0)\n        ;', '    waitpid(-1, NULL, WNOHANG);').replace('    while (wait(NULL) > 0)\n        ;\n    return 0;', '    return 0;') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'ipc-tour', title: 'Tour: IPC and signals', blurb: 'Pipes and descriptor tables, dup2, shared memory against messages, signals and SIGCHLD, and a small shell, in eight steps.',
-    steps: [
-      { route: 'part=ipc', target: '#main', text: 'Part 3 of the catalogue: how processes talk to each other, and how the kernel taps them on the shoulder.' },
-      { route: 'topic=p03-pipe', target: '#stageWrap', text: 'A real C program makes a pipe and forks. Beside the code: each process\'s descriptors, the open-file entries and the bytes in the pipe.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=p03-dup', target: '#inputs', text: 'dup2 moves a descriptor: this is how a shell sends a program\'s output into a file, without the program knowing.' },
-      { route: 'topic=p03-msg', target: '#inputs', text: 'Message passing with its three choices: naming, the size of the queue, and whether send and receive wait.' },
-      { route: 'topic=p03-sigchld', target: '#stageWrap', text: 'SIGCHLD and a handler that reaps in a loop: two exits can arrive as one signal.' },
-      { route: 'topic=p03-shell-pipe', target: '#stageWrap', text: 'A shell runs ls | wc: one pipe, two children, dup2 in each, and every unused end closed.' },
-      { route: 'learn', target: '[data-chapter="ipc-pipes"]', text: 'The lessons and exercises of this part start here: outputs to predict, process trees, and C to write and check, up to a shell of your own.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'ipc-course', title: 'IPC and signals', blurb: 'All eighteen topics of part 3, from a pipe between parent and child to a shell with background jobs, with lessons and exercises on the way.',
@@ -72259,7 +72257,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'ipc').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['ipc-x-pipe-orders', 'ipc-x-code-pipe', 'ipc-x-msg-waits', 'ipc-x-retry-table', 'ipc-x-mask-count', 'ipc-x-once-tree', 'ipc-x-code-sigchld', 'ipc-x-bg-tree', 'ipc-x-idempotent', 'ipc-x-rpc-bytes'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course ipc-course', hash: 'course=ipc-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part ipc', hash: 'learn', ready: "document.querySelector('#learn-part-ipc .learn-table')", sel: '#learn-part-ipc' });
     for (const id of ['ipc-ch-pipes', 'ipc-ch-jobs']) S.Checks.push({ group: 'learn', name: 'ipc challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -72856,21 +72854,6 @@ int main(void) {
     solution: { src: ONCE },
     wrong: [{ src: ONCE.replace('    pthread_mutex_lock(&om);\n', '').replace('    pthread_mutex_unlock(&om);\n', '') }, { src: ONCE.replace('        ready = 1;\n', '') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'thr-tour', title: 'Tour: threads', blurb: 'One address space with several stacks, the threading models, create and join, fork in a threaded program, pools and Amdahl\'s law, in eight steps.',
-    steps: [
-      { route: 'part=threads', target: '#main', text: 'Part 4 of the catalogue: several flows of control inside one process, what they share, and ways to put them to work.' },
-      { route: 'topic=thr-space', target: '#stageWrap', text: 'Two threads in one address space: one copy of the code, globals and heap, and a stack for each thread. Switch the input to fork to see two children that share nothing writable.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=thr-models', target: '#inputs', text: 'Choose a model: many-to-one stops every thread when one blocks; one-to-one lets each block alone.' },
-      { route: 'topic=thr-join', target: '#stageWrap', text: 'pthread_create and pthread_join on real C: a thread that ends early keeps its value until main joins it.' },
-      { route: 'topic=thr-fork', target: '#stageWrap', text: 'fork in a threaded program copies only the calling thread, and a lock held by another thread is copied held, for ever.' },
-      { route: 'topic=thr-amdahl', target: '#stageWrap', text: 'Amdahl\'s law: with a fifth of the work serial, sixteen cores give a speed-up of 4, and no number of cores can pass 5.' },
-      { route: 'learn', target: '[data-chapter="thr-basics"]', text: 'The lessons and exercises of this part start here: outputs of thread programs, the threading models by hand, and C to write and check.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'thr-course', title: 'Threads', blurb: 'All twelve topics of part 4, from one address space with several stacks to Amdahl\'s law, with lessons and exercises on the way.',
@@ -72911,7 +72894,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'threads').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['thr-x-shared', 'thr-x-first', 'thr-x-model-finish', 'thr-x-m2m-end', 'thr-x-arg', 'thr-x-code-primes', 'thr-x-cancel-point', 'thr-x-pool-table', 'thr-x-parfor-three', 'thr-x-cyclic-set', 'thr-x-amdahl'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course thr-course', hash: 'course=thr-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part threads', hash: 'learn', ready: "document.querySelector('#learn-part-threads .learn-table')", sel: '#learn-part-threads' });
     for (const id of ['thr-ch-loop', 'thr-ch-once']) S.Checks.push({ group: 'learn', name: 'thr challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -73550,21 +73533,6 @@ int main(void) {
     solution: { policy: 'prio', preemptive: true, age: 2 },
     wrong: [{ policy: 'prio', preemptive: true, age: 0 }, { policy: 'prio', preemptive: true, age: 3 }, { policy: 'prio', preemptive: false, age: 8 }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'cpu-tour', title: 'Tour: CPU scheduling', blurb: 'Bursts and metrics, the convoy, shortest first, round robin and its quantum, the feedback queue, fair shares and the Scheduler lab, in eight steps.',
-    steps: [
-      { route: 'part=scheduling', target: '#main', text: 'Part 5 of the catalogue: one CPU, several jobs that want it, and the policies that decide who runs next.' },
-      { route: 'topic=sch-bursts', target: '#stageWrap', text: 'Every job alternates CPU bursts and I/O bursts. The scheduler chooses only among ready jobs; while one waits for its device another computes.' },
-      { target: '#btnPlay', text: 'Play steps through the schedule tick by tick; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=sch-fcfs', target: '#stageWrap', text: 'First come, first served: one long burst at the head of the queue holds every short job behind it, the convoy effect.' },
-      { route: 'topic=sch-quantum', target: '#inputs', text: 'Round robin trades response for switching. Change the cost of a switch here and watch the best quantum move.' },
-      { route: 'topic=sch-mlfq', target: '#stageWrap', text: 'The multilevel feedback queue learns which jobs are interactive by watching them, and boosts everyone now and then so nothing starves.' },
-      { route: 'labs/scheduler', target: '#labView', text: 'The Scheduler lab: type your own jobs, put up to four policies side by side, and read why each job runs when it does.' },
-      { route: 'learn', target: '[data-chapter="cpu-model"]', text: 'The lessons and exercises of this part start here: Gantt charts to paint by hand, metrics to work out, and two tuning challenges.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'cpu-course', title: 'CPU scheduling', blurb: 'All sixteen topics of part 5, from bursts and metrics to a fair scheduler with virtual runtime, with lessons and exercises on the way.',
@@ -73607,7 +73575,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'scheduling').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['cpu-x-ready', 'cpu-x-metrics', 'cpu-x-fcfs-io', 'cpu-x-convoy', 'cpu-x-srtn', 'cpu-x-predict-run', 'cpu-x-aging', 'cpu-x-rr-cs', 'cpu-x-quantum', 'cpu-x-mlq', 'cpu-x-mlfq3', 'cpu-x-stride', 'cpu-x-cfs-slice', 'cpu-x-compare'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course cpu-course', hash: 'course=cpu-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part scheduling', hash: 'learn', ready: "document.querySelector('#learn-part-scheduling .learn-table')", sel: '#learn-part-scheduling' });
     for (const id of ['cpu-ch-desk', 'cpu-ch-triage']) S.Checks.push({ group: 'learn', name: 'cpu challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -74176,21 +74144,6 @@ int main(void) {
     solution: { policy: 'multi', queue: 'per-core', quantum: 2, push: 1, pull: false },
     wrong: [{ policy: 'multi', queue: 'shared', quantum: 8, push: 0, pull: true }, { policy: 'multi', queue: 'per-core', quantum: 2, push: 0, pull: false }, { policy: 'multi', queue: 'per-core', quantum: 8, push: 0, pull: true }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'mrt-tour', title: 'Tour: multicore and real time', blurb: 'Queues per core, balancing and affinity, RM and EDF with their tests, and priority inversion with the protocols that bound it, in eight steps.',
-    steps: [
-      { route: 'part=multicore', target: '#main', text: 'Part 6 of the catalogue: scheduling several cores, scheduling to deadlines, and what a mutex does to priorities.' },
-      { route: 'topic=mc-queues', target: '#stageWrap', text: 'One ready queue shared by every core, or one per core: the same jobs, with a lock to share or a balance to keep.' },
-      { route: 'topic=mc-balance', target: '#inputs', text: 'Turn pull and push on and off here, and watch an idle core take work from a busy one, or not.' },
-      { route: 'topic=rt-model', target: '#stageWrap', text: 'Periodic tasks: each releases a job every period, and each job is due by a deadline. Their utilisation and hyperperiod come first.' },
-      { route: 'topic=rt-edf', target: '#stageWrap', text: 'Earliest deadline first meets a set that rate monotonic cannot: it ranks jobs by their deadlines, not tasks by their periods.' },
-      { route: 'topic=rt-rta', target: '#stageWrap', text: 'Response-time analysis: the worst response of each task, iterated to a fixed point and compared with its deadline.' },
-      { route: 'topic=pi-protocols', target: '#inputs', text: 'Priority inversion, then inheritance and the ceiling: choose the protocol here and compare how long the urgent task waits.' },
-      { route: 'learn', target: '[data-chapter="mrt-cores"]', text: 'The lessons and exercises of this part start here: core charts to fill in, RM and EDF by hand, schedulability tests, and inversion step by step.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'mrt-course', title: 'Multicore and real-time scheduling', blurb: 'All eleven topics of part 6, from per-core queues to the priority ceiling, with lessons and exercises on the way.',
@@ -74226,7 +74179,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'multicore').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['mrt-x-place', 'mrt-x-shared-chart', 'mrt-x-percore-chart', 'mrt-x-idle', 'mrt-x-warm', 'mrt-x-util', 'mrt-x-rm-gantt', 'mrt-x-edf-gantt', 'mrt-x-rm-miss', 'mrt-x-rta', 'mrt-x-demand', 'mrt-x-pi-chart', 'mrt-x-pi-table', 'mrt-x-chain'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course mrt-course', hash: 'course=mrt-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part multicore', hash: 'learn', ready: "document.querySelector('#learn-part-multicore .learn-table')", sel: '#learn-part-multicore' });
     for (const id of ['mrt-ch-core', 'mrt-ch-cores']) S.Checks.push({ group: 'learn', name: 'mrt challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -75442,21 +75395,6 @@ int main(void) {
     ],
   });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'syn-tour', title: 'Tour: synchronisation tools', blurb: 'A lost update, Peterson on a reordering machine, spinlocks against a sleeping mutex, semaphores, and the while-loop rule, in eight steps.',
-    steps: [
-      { route: 'part=sync', target: '#main', text: 'Part 7 of the catalogue: what goes wrong when threads share memory, and the tools that keep them in order.' },
-      { route: 'topic=sync-race-steps', target: '#stageWrap', text: 'count++ is a load, an add and a store. Two threads that load before either stores lose an update, silently.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=sync-race-tree', target: '#stageWrap', text: 'Every interleaving of two such threads as a tree: 20 schedules, and only 2 end with the right count.' },
-      { route: 'topic=sync-peterson-tso', target: '#inputs', text: 'Peterson\'s algorithm on a machine with store buffers: both threads get in. Switch to the fenced variant here and the checker finds no violation.' },
-      { route: 'topic=sync-mutex', target: '#inputs', text: 'A spinlock and a mutex on one CPU, same work: choose the kind here and compare the wasted steps.' },
-      { route: 'topic=sync-condvar', target: '#inputs', text: 'Condition variables: signal or broadcast, if or while. Each wrong choice comes with the schedule that breaks it.' },
-      { route: 'learn', target: '[data-chapter="syn-races"]', text: 'The lessons and exercises of this part start here: interleavings counted, semaphores traced by hand, and C programs to fix, checked over every schedule.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'syn-course', title: 'Synchronisation tools', blurb: 'All eighteen topics of part 7, from the lost update to the model checker, with lessons and exercises on the way.',
@@ -75502,7 +75440,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'sync').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['syn-x-race-table', 'syn-x-race-outputs', 'syn-x-cs-check', 'syn-x-n-schedules', 'syn-x-sem-lock', 'syn-x-sem-meet', 'syn-x-sem-blocked', 'syn-x-code-gate', 'syn-x-code-wake'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course syn-course', hash: 'course=syn-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part sync', hash: 'learn', ready: "document.querySelector('#learn-part-sync .learn-table')", sel: '#learn-part-sync' });
     for (const id of ['syn-ch-lanes', 'syn-ch-latch', 'syn-ch-turns']) S.Checks.push({ group: 'learn', name: 'syn challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -77173,21 +77111,6 @@ int main(void) {
     hints: ['Count the arrivals under a lock; the last one in opens a gate for the others, who wait on it. That works for one stage.', 'At the next marker a fast climber could slip through a gate still open from the last stage. Use two gates and let the stages take turns: even stages wait on one, odd stages on the other, so a fast climber meets the gate that is still shut.', 'Under `count_lock`, note this stage\'s gate (stage number even or odd) and count yourself in. The last one in resets the count, moves the stage number on, posts this stage\'s gate n − 1 times and goes on; everyone else releases the lock and waits on this stage\'s gate.'],
     solution: { src: barTwo }, wrong: [{ src: barOnce }, { src: barTokens }] });
 
-  // ---- the guided tour -----------------------------------------------------------------------------------------
-  C.tour({
-    id: 'cls-tour', title: 'Tour: classic problems and concurrency bugs', blurb: 'The bounded buffer, readers and writers, the philosophers, barriers, real bugs and an event loop, in eight steps.',
-    steps: [
-      { route: 'part=classic', target: '#main', text: 'Part 8 of the catalogue: the classic synchronisation problems, the bugs that real concurrent programs have, and a server built without threads.' },
-      { route: 'topic=classic-buffer-sem', target: '#stageWrap', text: 'A bounded buffer: empty counts free slots, full counts items, and a mutex guards the indices. Each step says which semaphore changed and who woke.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=classic-buffer-cv', target: '#inputs', text: 'Choose a version here: with if instead of while, the model checker finds a consumer that wakes to an empty slot, and replays the schedule.' },
-      { route: 'topic=classic-rw-starve', target: '#stageWrap', text: 'Starvation made visible: the readers go round a cycle of states for ever while the writer never gets in.' },
-      { route: 'topic=classic-phil-deadlock', target: '#stageWrap', text: 'Three philosophers, each holding one fork and waiting for the next: the circle of waits that a deadlock needs.' },
-      { route: 'topic=classic-bug-deadlock', target: '#inputs', text: 'Two locks in opposite orders, and a wake-up signalled before anyone waits: two bugs, and their fixes beside them.' },
-      { route: 'learn', target: '[data-chapter="cls-buffer"]', text: 'The lessons and exercises of this part start here: semaphore traces, wait-for graphs, and C programs to fix, checked over many schedules.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'cls-course', title: 'Classic problems and concurrency bugs', blurb: 'All fifteen topics of part 8, from the bounded buffer to the event loop, with lessons and exercises on the way.',
@@ -77230,7 +77153,7 @@ int main(void) {
     for (const id of C.chapters.filter((ch) => ch.part === 'classic').flatMap((ch) => ch.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['cls-x-sem-buf', 'cls-x-out-slot', 'cls-x-buf-code', 'cls-x-cv-onecv', 'cls-x-rw-starve', 'cls-x-phil-ordered', 'cls-x-sem-barber', 'cls-x-out-cake', 'cls-x-ev-table', 'cls-x-ev-mean'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course cls-course', hash: 'course=cls-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part classic', hash: 'learn', ready: "document.querySelector('#learn-part-classic .learn-table')", sel: '#learn-part-classic' });
     for (const id of ['cls-ch-rwlock', 'cls-ch-barrier']) S.Checks.push({ group: 'learn', name: 'cls challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -77873,22 +77796,6 @@ int main(void) {
     hints: ['Two drivers jam when one holds shed a and waits for b while the other holds b and waits for a. Make that impossible.', 'Lock the lower-numbered shed first, whichever way the crates go: then nobody can hold a higher shed while waiting for a lower one. And a mutex locked twice by the same driver waits for itself.', 'if (from == to) return; int lo = from < to ? from : to; int hi = from < to ? to : from; lock shed[lo], then shed[hi]; move; unlock in reverse.'],
     solution: { src: GOOD }, wrong: [{ src: STARTER }, { src: NOSELF }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'dl-tour', title: 'Tour: deadlocks', blurb: 'The allocation graph closing a cycle, the four conditions, the banker\'s safety check, detection and recovery, lock order and the Deadlock lab, in nine steps.',
-    steps: [
-      { route: 'part=deadlock', target: '#main', text: 'Part 9 of the catalogue: processes that wait for each other for ever, and the four ways to deal with it: prevent, avoid, detect, or ignore.' },
-      { route: 'topic=dl-rag-live', target: '#stageWrap', text: 'The resource-allocation graph, drawn live: assignment edges from units to holders, request edges to the boxes, and the cycle that closes when two jobs take two resources in opposite orders.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=dl-conditions', target: '#inputs', text: 'Switch off one of the four conditions and the model checker shows that no schedule can deadlock any more.' },
-      { route: 'topic=dl-safety', target: '#stageWrap', text: 'The safety check, row by row: Need against Work, and Work growing as each process finishes and gives its allocation back.' },
-      { route: 'topic=dl-banker-request', target: '#stageWrap', text: 'The banker pretends to grant a request and checks the state it would leave. Free units can still be refused.' },
-      { route: 'topic=dl-recover-abort', target: '#stageWrap', text: 'Detection finds who is deadlocked; recovery aborts the cheapest, one at a time, until the knot comes undone.' },
-      { route: 'labs/deadlock', target: '#labView', text: 'The Deadlock lab: scripts or drawn graphs, the banker on your own tables, detection and recovery, and the four conditions switched on and off.' },
-      { route: 'learn', target: '[data-chapter="dl-graphs"]', text: 'The lessons and exercises of this part start here: cycles to find, safe sequences, requests to grant or refuse, and C programs whose locks must be put in order.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'dl-course', title: 'Deadlocks', blurb: 'All fourteen topics of part 9, from the allocation graph to livelock, with lessons and exercises on the way.',
@@ -77932,7 +77839,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'deadlock').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p09 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['dl-x-cycle-hidden', 'dl-x-units-deadlock', 'dl-x-waitfor', 'dl-x-need', 'dl-x-seq-five', 'dl-x-req-unsafe', 'dl-x-work', 'dl-x-detect-set', 'dl-x-code-ring'])
       S.Checks.push({ group: 'learn', name: 'p09 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p09 course dl-course', hash: 'course=dl-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p09 learn part deadlock', hash: 'learn', ready: "document.querySelector('#learn-part-deadlock .learn-table')", sel: '#learn-part-deadlock' });
     S.Checks.push({ group: 'learn', name: 'p09 challenge dl-ch-seeds', hash: 'challenge/dl-ch-seeds', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -78541,22 +78448,6 @@ int main(void) {
     solution: { pageBytes: 4096, bits: [8, 6, 6, 7] },
     wrong: [{ pageBytes: 4096, bits: [9, 9, 9] }, { pageBytes: 65536, bits: [7, 8, 8] }, { pageBytes: 4096, bits: [13, 14] }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'mm-tour', title: 'Tour: main memory', blurb: 'Base and bounds, the fits, segments, the address split, the TLB, a four-level walk and the Memory lab, in nine steps.',
-    steps: [
-      { route: 'part=memory', target: '#main', text: 'Part 10 of the catalogue: how a logical address becomes a physical one, and how memory is shared out among processes.' },
-      { route: 'topic=mem-base-bounds', target: '#stageWrap', text: 'The simplest MMU: a limit register checks every address and a base register relocates it. Watch logical 6144 trap.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=mem-fits', target: '#inputs', text: 'Choose first, best, worst or next fit and the same requests leave different holes behind.' },
-      { route: 'topic=mem-paging', target: '#stageWrap', text: 'Paging: the low bits pass through as the offset, the high bits are replaced by a frame number from the page table.' },
-      { route: 'topic=mem-tlb', target: '#stageWrap', text: 'The TLB caches translations: hits skip the walk, misses pay for it. Change the associativity and count the hits.' },
-      { route: 'topic=mem-walk', target: '#stageWrap', text: 'A four-level walk on x86-64, entry by entry: four reads of the tables before the data.' },
-      { route: 'labs/memory', target: '#labView', text: 'The Memory lab: choose the bits, the page size, the levels, the TLB and the table design, then type addresses and watch each one translated.' },
-      { route: 'learn', target: '[data-chapter="mm-binding"]', text: 'The lessons and exercises of this part start here: addresses to split, tables to walk, TLBs to fill, and two page-table designs to fit a budget.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'mm-course', title: 'Main memory', blurb: 'All fifteen topics of part 10, from base and bounds to inverted page tables, with lessons and exercises on the way.',
@@ -78601,7 +78492,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'memory').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p10 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['mm-x-bb-trap', 'mm-x-fit-table', 'mm-x-seg-table', 'mm-x-split-32', 'mm-x-tlb-table', 'mm-x-code-split', 'mm-x-walk-16', 'mm-x-walk-fault', 'mm-x-which-design'])
       S.Checks.push({ group: 'learn', name: 'p10 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p10 course mm-course', hash: 'course=mm-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p10 learn part memory', hash: 'learn', ready: "document.querySelector('#learn-part-memory .learn-table')", sel: '#learn-part-memory' });
     for (const id of ['mm-ch-sensor', 'mm-ch-board']) S.Checks.push({ group: 'learn', name: 'p10 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -79237,22 +79128,6 @@ int main(void) {
     solution: { src: WSP },
     wrong: [{ src: WSP.replace('int from = t - delta + 1;', 'int from = t - delta;') }, { src: WSP.replace('            if (!seen)\n                distinct++;\n', '            distinct++;\n') }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'vm-tour', title: 'Tour: virtual memory', blurb: 'The page-fault path, copy-on-write, replacement policies side by side, Belady\'s anomaly, thrashing, the working set and the VM lab, in nine steps.',
-    steps: [
-      { route: 'part=vm', target: '#main', text: 'Part 11 of the catalogue: pages brought in on demand, which page to evict, and how many frames each process needs.' },
-      { route: 'topic=vmem-fault-path', target: '#stageWrap', text: 'One page fault, step by step, each with its cost: nearly all of it is the disk.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=vmem-cow', target: '#stageWrap', text: 'fork with copy-on-write: frames are shared until a write, and copied only if still shared.' },
-      { route: 'topic=vmem-replace', target: '#inputs', text: 'Choose a policy, from FIFO and OPT to the clock family, and type your own reference string.' },
-      { route: 'topic=vmem-belady', target: '#stageWrap', text: 'Belady\'s anomaly: one more frame, one more fault, under FIFO.' },
-      { route: 'topic=vmem-thrashing', target: '#stageWrap', text: 'Thrashing: CPU utilisation climbs, peaks, and collapses as processes are added.' },
-      { route: 'labs/vm', target: '#labView', text: 'The VM lab: a reference string typed, generated or traced from C, up to three policies side by side, and a sweep of faults against frames.' },
-      { route: 'learn', target: '[data-chapter="vm-demand"]', text: 'The lessons and exercises of this part start here: replacement tables to fill, fault costs to work out, and two replay functions to write in C.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'vm-course', title: 'Virtual memory', blurb: 'All twenty topics of part 11, from the page-fault path to choosing a page size, with lessons and exercises on the way.',
@@ -79300,7 +79175,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'vm').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p11 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['vm-x-fault-order', 'vm-x-mmap', 'vm-x-lru-table', 'vm-x-second-table', 'vm-x-stack', 'vm-x-code-fifo', 'vm-x-prop', 'vm-x-ws', 'vm-x-buddy', 'vm-x-malloc'])
       S.Checks.push({ group: 'learn', name: 'p11 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p11 course vm-course', hash: 'course=vm-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p11 learn part vm', hash: 'learn', ready: "document.querySelector('#learn-part-vm .learn-table')", sel: '#learn-part-vm' });
     for (const id of ['vm-ch-clock', 'vm-ch-ws']) S.Checks.push({ group: 'learn', name: 'p11 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -79976,22 +79851,6 @@ int main(void) {
     solution: { order: [1, 3, 0, 4, 9, 2, 6, 8, 5, 7] },
     wrong: [{ policy: 'fcfs', dir: 'up' }, { order: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }, { order: [3, 0, 2, 4, 1, 5, 6, 7, 8, 9] }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'ms-tour', title: 'Tour: mass storage', blurb: 'A block\'s place on the platter, the time of a request, the arm\'s policies, flash and its garbage, RAID parity and the Storage lab, in nine steps.',
-    steps: [
-      { route: 'part=storage', target: '#main', text: 'Part 12 of the catalogue: hard disks, the disk arm, solid-state drives, RAID, and the codes that catch damaged blocks.' },
-      { route: 'topic=disk-geometry', target: '#stageWrap', text: 'A block number becomes a cylinder, a head and a sector. Consecutive blocks follow each other round a track.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=disk-access', target: '#stageWrap', text: 'One request at a time: the seek, the wait for the platter, and the transfer, each worked out in milliseconds.' },
-      { route: 'topic=disk-arm', target: '#inputs', text: 'Choose the policy and the queue: first come first served, the nearest request, or a sweep. The movement and the waits follow.' },
-      { route: 'topic=ssd-gc', target: '#stageWrap', text: 'Flash is erased a block at a time, so garbage collection copies valid pages before it erases: write amplification.' },
-      { route: 'topic=raid-write', target: '#stageWrap', text: 'RAID parity worked bit by bit, and the four disk I/Os a small write costs.' },
-      { route: 'labs/storage', target: '#labView', text: 'The Storage lab: a disk, an SSD, a RAID array or an I/O path, set up as you like and run step by step.' },
-      { route: 'learn', target: '[data-chapter="ms-disk"]', text: 'The lessons and exercises of this part start here: queues to schedule, parity bytes to compute, and two arm-scheduling challenges.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'ms-course', title: 'Mass storage', blurb: 'All fifteen topics of part 12, from a block\'s place on the platter to a Hamming code, with lessons and exercises on the way.',
@@ -80036,7 +79895,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'storage').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p12 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['ms-x-chs', 'ms-x-req-time', 'ms-x-sstf', 'ms-x-best', 'ms-x-ftl', 'ms-x-victim', 'ms-x-levels', 'ms-x-chunk', 'ms-x-q', 'ms-x-detect'])
       S.Checks.push({ group: 'learn', name: 'p12 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p12 course ms-course', hash: 'course=ms-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p12 learn part storage', hash: 'learn', ready: "document.querySelector('#learn-part-storage .learn-table')", sel: '#learn-part-storage' });
     for (const id of ['ms-ch-tide', 'ms-ch-ledger']) S.Checks.push({ group: 'learn', name: 'p12 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -80586,22 +80445,6 @@ int main(void) {
     solution: { order: [1, 2, 0, 3, 8, 6, 4, 5, 9, 7, 10] },
     wrong: [{ policy: 'fcfs', dir: 'up' }, { policy: 'look', dir: 'down' }, { order: [1, 0, 3, 2, 4, 5, 7, 6, 8, 10, 9] }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'ios-tour', title: 'Tour: I/O systems', blurb: 'Device registers, polling, interrupts and DMA, buffering and the cache, the request queue, three kinds of read, and one read() through every layer, in nine steps.',
-    steps: [
-      { route: 'part=io', target: '#main', text: 'Part 13 of the catalogue: how data gets between a device and a program, and what the kernel does on the way.' },
-      { route: 'topic=io-bus', target: '#stageWrap', text: 'The CPU talks to a device only through its controller\'s registers: STAT, CMD and TX. One byte is a whole handshake.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=io-xfer-compare', target: '#inputs', text: 'Polling, interrupts and DMA on one transfer. Change the device\'s speed and watch which method costs the CPU least.' },
-      { route: 'topic=io-buffering', target: '#stageWrap', text: 'Buffers let the device read ahead while the program computes. Two buffers, and the slower side sets the pace.' },
-      { route: 'topic=io-block-queue', target: '#stageWrap', text: 'The block layer merges neighbouring requests and an elevator orders them, with deadlines so no read waits too long.' },
-      { route: 'topic=io-life-of-read', target: '#stageWrap', text: 'One read() from the program down to the disk and back: almost all of its time is the disk.' },
-      { route: 'labs/storage', target: '#labView', text: 'The Storage lab\'s I/O workbench: transfers, the three kinds of read, and a read through the layers, all with your own numbers.' },
-      { route: 'learn', target: '[data-chapter="ios-hw"]', text: 'The lessons and exercises of this part start here: register accesses, CPU time, buffers and caches to work out, and one scheduling challenge.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'ios-course', title: 'I/O systems', blurb: 'All fourteen topics of part 13, from a byte through the device registers to the life of a read, with lessons and exercises on the way.',
@@ -80646,7 +80489,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'io').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p13 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['ios-x-handshake', 'ios-x-xfer-table', 'ios-x-crossover', 'ios-x-cache-writes', 'ios-x-elevator', 'ios-x-queue-table', 'ios-x-modes-table', 'ios-x-read-blocks'])
       S.Checks.push({ group: 'learn', name: 'p13 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p13 course ios-course', hash: 'course=ios-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p13 learn part io', hash: 'learn', ready: "document.querySelector('#learn-part-io .learn-table')", sel: '#learn-part-io' });
     S.Checks.push({ group: 'learn', name: 'p13 challenge ios-ch-mail', hash: 'challenge/ios-ch-mail', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -81330,22 +81173,6 @@ int main(void) {
     solution: { src: SOL2 },
     wrong: [{ src: SOL1 }, { src: LATE }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'fa-tour', title: 'Tour: the file-system interface', blurb: 'A file\'s three places, the open-file tables, fork\'s shared offset, paths, links, mounting and permission bits, in nine steps.',
-    steps: [
-      { route: 'part=fsapi', target: '#main', text: 'Part 14 of the catalogue: files as a program sees them, through names, descriptors and permission bits.' },
-      { route: 'topic=fs-file-ops', target: '#stageWrap', text: 'A file is a directory entry, an inode and some data blocks. Each command lights up the parts it touches: stat only the inode, rename only directories.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=fs-open-tables', target: '#stageWrap', text: 'Descriptors point to open-file entries, which hold the offsets, and the entries point to inodes. Watch dup share an offset and a second open get its own.' },
-      { route: 'topic=fs-fork-offset', target: '#inputs', text: 'Open before fork and the writes follow one another; open after fork and they overwrite. Switch between the two here.' },
-      { route: 'topic=fs-symlinks', target: '#stageWrap', text: 'Hard links name an inode and keep it alive; symbolic links name a path and can dangle.' },
-      { route: 'topic=fs-permissions', target: '#inputs', text: 'Nine bits, three sets, and exactly one set applies. Change the uid and the mode and see who is let in.' },
-      { route: 'labs/fs', target: '#labView', text: 'The File-system lab: its Tables workbench runs your own open, read, write, dup and fork calls, and its Disk workbench shows every block a command changes.' },
-      { route: 'learn', target: '[data-chapter="fa-files"]', text: 'The lessons and exercises of this part start here, with two shell challenges about redirection at the end.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'fa-course', title: 'The file-system interface', blurb: 'All twelve topics of part 14, from a file\'s inode to permission bits, with lessons and exercises on the way.',
@@ -81385,7 +81212,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'fsapi').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p14 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['fa-x-size-table', 'fa-x-offsets-table', 'fa-x-fork-outputs', 'fa-x-code-append', 'fa-x-nlink-table', 'fa-x-sym-which', 'fa-x-perm-table', 'fa-x-access-which'])
       S.Checks.push({ group: 'learn', name: 'p14 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p14 course fa-course', hash: 'course=fa-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p14 learn part fsapi', hash: 'learn', ready: "document.querySelector('#learn-part-fsapi .learn-table')", sel: '#learn-part-fsapi' });
     for (const id of ['fa-ch-redirect', 'fa-ch-stderr']) S.Checks.push({ group: 'learn', name: 'p14 challenge ' + id, hash: 'challenge/' + id, ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
@@ -82069,23 +81896,7 @@ int main(void) {
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('fi-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'fi-tour', title: 'Tour: file-system implementation', blurb: 'The disk layout, allocation, the walk to byte N, the cache, a crash with and without a journal, copy-on-write, a log, and the File-system lab, in nine steps.',
-    steps: [
-      { route: 'part=fsimpl', target: '#main', text: 'Part 15 of the catalogue: how a file system lays out a disk, finds a file\'s blocks, caches them, and survives a power cut.' },
-      { route: 'topic=fsi-layout', target: '#stageWrap', text: 'mkfs, block by block: the superblock, the two bitmaps, the inode table and the data region, with the sizes worked out from your geometry.' },
-      { route: 'topic=fsi-alloc', target: '#inputs', text: 'Choose contiguous, linked, FAT, extents or indexed: the same files laid out five ways, and what each costs to grow.' },
-      { route: 'topic=fsi-inode', target: '#stageWrap', text: 'The walk to byte N through direct, single, double and triple indirect pointers, an index at each level.' },
-      { route: 'topic=fsi-cache', target: '#stageWrap', text: 'The buffer cache: hits, misses, dirty blocks and the sync. Switch to write-through and count the writes.' },
-      { route: 'topic=fsi-journal', target: '#inputs', text: 'Cut the power after any write, in any journaling mode, and see what replay and fsck leave behind.' },
-      { route: 'topic=fsi-cow', target: '#stageWrap', text: 'Copy-on-write: new blocks bottom up, then one uberblock write makes the change live. Checksums catch a flipped bit.' },
-      { route: 'labs/fs', target: '#labView', text: 'The File-system lab: your own geometry, allocation, journal and cache; type commands, cut the power, walk to byte N, or switch to the copy-on-write and log-structured benches.' },
-      { route: 'learn', target: '[data-chapter="fi-layout"]', text: 'The lessons and exercises of this part start here: layouts to work out, inodes to walk, crash outcomes to predict, and a buffer cache to write in C.' },
-    ],
-  });
+  if (!C || C.courses.has('fi-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -82140,7 +81951,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'fsimpl').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p15 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['fi-x-layout', 'fi-x-alloc-table', 'fi-x-walk-double', 'fi-x-max-1', 'fi-x-free-table', 'fi-x-cache-table', 'fi-x-code-lru', 'fi-x-fsck-table', 'fi-x-journal-overwrite', 'fi-x-lfs-score'])
       S.Checks.push({ group: 'learn', name: 'p15 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p15 course fi-course', hash: 'course=fi-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p15 learn part fsimpl', hash: 'learn', ready: "document.querySelector('#learn-part-fsimpl .learn-table')", sel: '#learn-part-fsimpl' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
 
@@ -82756,22 +82567,7 @@ int main(void) {
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('dfs-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'dfs-tour', title: 'Tour: distributed file systems', blurb: 'Messages, retries, stale reads, callback promises and the distributed workbench of the File-system lab, in eight steps.',
-    steps: [
-      { route: 'part=dfs', target: '#main', text: 'Part 16 of the catalogue: a file system reached over the network, where every call can become messages, and messages can be lost.' },
-      { route: 'topic=dfs-model', target: '#stageWrap', text: 'One client and a server on a timeline. Each request crosses to the server and its reply comes back; the counters add up the messages and bytes.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=dfs-stateless', target: '#inputs', text: 'Lose a reply, lose a request, or crash the server: the client cannot tell which, so it sends the same request again. Safe, because the requests are idempotent.' },
-      { route: 'topic=dfs-attr', target: '#stageWrap', text: 'Cached attributes save a question per read, and let another client\'s change go unseen for up to the timeout: watch the stale read at t = 8.' },
-      { route: 'topic=dfs-afs', target: '#stageWrap', text: 'Whole files with callback promises: an open with a promise costs no message, and a store breaks the other clients\' promises.' },
-      { lab: 'fs', setup: { mode: 'dfs' }, target: '#labView', text: 'The File-system lab\'s distributed workbench: script two clients, lose messages, crash the server, switch the protocol, and count what each design costs.' },
-      { route: 'learn', target: '[data-chapter="dfs-wire"]', text: 'The lessons and exercises of this part start here: retries to trace, stale reads to find, promises to count, and the two designs to cost out.' },
-    ],
-  });
+  if (!C || C.courses.has('dfs-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -82811,7 +82607,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'dfs').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p16 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['dfs-x-requests', 'dfs-x-idem', 'dfs-x-retry-table', 'dfs-x-dup-table', 'dfs-x-stale-set', 'dfs-x-c2o-table', 'dfs-x-lost-count', 'dfs-x-afs-table', 'dfs-x-probe-set', 'dfs-x-cost-table'])
       S.Checks.push({ group: 'learn', name: 'p16 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p16 course dfs-course', hash: 'course=dfs-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p16 learn part dfs', hash: 'learn', ready: "document.querySelector('#learn-part-dfs .learn-table')", sel: '#learn-part-dfs' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
 
@@ -83511,23 +83307,7 @@ int main(void) {
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('prt-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'prt-tour', title: 'Tour: protection and security', blurb: 'Least privilege, the access matrix as lists and capabilities, permission bits, setuid, stored passwords, and the defences against memory-safety bugs, in nine steps.',
-    steps: [
-      { route: 'part=protection', target: '#main', text: 'Part 17 of the catalogue: who may do what, how the system enforces it, and the defences that keep a bug from reaching further than it should.' },
-      { route: 'topic=prot-least-privilege', target: '#stageWrap', text: 'Least privilege, right by right: every grant checked against what the work needs, and the excess struck out.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=prot-matrix-impl', target: '#inputs', text: 'One question, may this domain use this object, answered by a global table, an access list, a capability and a lock and key. Choose another domain or right.' },
-      { route: 'topic=prot-unix-perms', target: '#stageWrap', text: 'UNIX permission bits, directory by directory: one class of bits counts, and every directory on the way needs x.' },
-      { route: 'topic=prot-setuid', target: '#stageWrap', text: 'setuid: passwd runs with root\'s rights for whoever starts it, so its own checks must do the protecting.' },
-      { route: 'topic=prot-passwords', target: '#stageWrap', text: 'Passwords are never stored: a fresh salt and a slow hash are. Switch the salt off to see equal passwords give themselves away.' },
-      { route: 'topic=prot-canary', target: '#stageWrap', text: 'A buffer, a canary and a bounded copy: the defences that stop an over-long copy from doing harm.' },
-      { route: 'learn', target: '[data-chapter="prt-principles"]', text: 'The lessons and exercises of this part start here: matrices to fill, permission bits to read, logins to slow down, and defences to compare.' },
-    ],
-  });
+  if (!C || C.courses.has('prt-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -83579,7 +83359,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'protection').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p17 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['prt-x-rings', 'prt-x-after-ops', 'prt-x-scan', 'prt-x-ben-ops', 'prt-x-class', 'prt-x-rate', 'prt-x-canary-table', 'prt-x-wx', 'prt-x-sandbox-set'])
       S.Checks.push({ group: 'learn', name: 'p17 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p17 course prt-course', hash: 'course=prt-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p17 learn part protection', hash: 'learn', ready: "document.querySelector('#learn-part-protection .learn-table')", sel: '#learn-part-protection' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
 
@@ -84144,24 +83924,7 @@ int main(void) {
 (function (S) {
   'use strict';
   const C = S.Content;
-  if (!C || C.tours.has('vrt-tour')) return;
-
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'vrt-tour', title: 'Tour: virtual machines and containers', blurb: 'Trap-and-emulate and the instructions that break it, translation and hardware support, the two-dimensional walk, I/O paths, namespaces and control groups, in ten steps.',
-    steps: [
-      { route: 'part=virtualisation', target: '#main', text: 'Part 18 of the catalogue: one machine shared by whole operating systems, and by containers on one kernel.' },
-      { route: 'topic=virt-popek-goldberg', target: '#stageWrap', text: 'Which instructions touch privileged state, and which of them trap in user mode. On old x86, four of the ones shown, among some seventeen on the real chip, do not: trap-and-emulate alone fails.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=virt-bt-hw', target: '#inputs', text: 'Choose binary translation or hardware support, and the guest code: watch each sensitive instruction rewritten into a call, or kept in guest mode.' },
-      { route: 'topic=virt-walk-2d', target: '#stageWrap', text: 'The two-dimensional walk: each guest level needs a whole host walk first. Four levels on four make 24 reads for one TLB miss.' },
-      { route: 'topic=virt-shadow-nested', target: '#stageWrap', text: 'Shadow page tables against nested paging, event by event: exits for every table edit and switch, against longer walks.' },
-      { route: 'topic=virt-io-compare', target: '#stageWrap', text: 'Emulated, paravirtual and passed-through devices, counted in exits, interrupts and copies.' },
-      { route: 'topic=virt-namespaces', target: '#inputs', text: 'Look at one kernel\'s processes from inside a container and from the host: the same processes, different numbers.' },
-      { route: 'labs/vmm', target: '#labView', text: 'The VM lab: six workbenches, from the 2-D walk to control groups, each with your own setup.' },
-      { route: 'learn', target: '[data-chapter="vrt-cpu"]', text: 'The lessons and exercises of this part start here.' },
-    ],
-  });
+  if (!C || C.courses.has('vrt-course')) return;
 
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
@@ -84204,7 +83967,7 @@ int main(void) {
     for (const id of C.chapters.filter((c) => c.part === 'virtualisation').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'p18 lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['vrt-x-sensitive', 'vrt-x-fate-table', 'vrt-x-break-even', 'vrt-x-2d-table', 'vrt-x-sync-table', 'vrt-x-io-table', 'vrt-x-crossings', 'vrt-x-ns-see', 'vrt-x-ns-kinds', 'vrt-x-cg-weights', 'vrt-x-cg-oom'])
       S.Checks.push({ group: 'learn', name: 'p18 exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'p18 course vrt-course', hash: 'course=vrt-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'p18 learn part virtualisation', hash: 'learn', ready: "document.querySelector('#learn-part-virtualisation .learn-table')", sel: '#learn-part-virtualisation' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
 

@@ -209,14 +209,4 @@ export default function (t) {
     assert.equal(await p.exists('[data-field=a] .le-tag'), false, 'a frame\'s tags go to the editor it names');
   });
 
-  t.test('a tour step opens a lab set up, even on the lab\'s own page', async (p) => {
-    await p.route('labs/sample-sched');
-    await p.ev(`(() => { Proses.Content.tour({ id: 'zz-lab-tour', title: 'A lab tour', steps: [{ route: 'labs/sample-sched', text: 'The lab.' }, { lab: 'sample-sched', setup: { policy: 'srtn' }, target: '#labSetup', text: 'Now with SRTN.' }] }); Proses.Tour.start('zz-lab-tour'); return 1; })()`);
-    await p.wait("!!document.querySelector('#tourNext')");
-    await p.click('#tourNext');
-    await p.wait("Proses.app.page && Proses.app.page.lab && Proses.app.page.lab.values.policy === 'srtn'", 8000);
-    await p.wait("/Now with SRTN/.test((document.querySelector('#tourBox') || {}).innerText || '')", 5000);
-    assert.ok(await p.exists('.tour-hi#labSetup'), 'the step\'s target is lit on the lab');
-    await p.click('#tourClose');
-  });
 }

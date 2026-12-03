@@ -1,8 +1,7 @@
-// Lessons, exercises and tours. #learn lists the chapters of every part with their lessons and exercises (and
+// Lessons and exercises. #learn lists the chapters of every part with their lessons and exercises (and
 // progress); #lesson=id reads a lesson, whose blocks may hold a live topic player or a scene of the demo page;
 // #exercise=id sets an exercise with the answer area its kind needs, checks the answer with S.Check (a kind may
-// check asynchronously, in a worker), and gives hints one at a time; #tour=id starts a
-// guided tour.
+// check asynchronously, in a worker), and gives hints one at a time. (Old #tour= links open Learn.)
 //
 // Lesson blocks (a lesson's blocks: [...]):
 //   'text' or {p}            a paragraph, with `code`, **bold**, *italic* and [links](#topic=aes-round)
@@ -26,9 +25,11 @@
   const LEVEL = ['', 'easy', 'medium', 'hard'];
 
   // ---- progress, kept in this browser --------------------------------------------------------------------
-  const prog = () => Object.assign({ read: {}, solved: {}, hints: {}, drafts: {}, tours: {} }, store.get('learn', {}));
+  const prog = () => Object.assign({ read: {}, solved: {}, hints: {}, drafts: {} }, store.get('learn', {}));
   const saveProg = (p) => store.set('learn', p);
-  const mark = (kind, id) => { const p = prog(); p[kind][id] = Date.now(); saveProg(p); };
+  const mark = (kind, id) => { const p = prog(); p[kind][id] = Date.now(); saveProg(p); if (S.LearnFlow && S.LearnFlow.ping) S.LearnFlow.ping(); };
+  // walking Learn's order (the learning bar is on top): a page leaves the moving on to the bar
+  const inFlow = (opts) => !!(opts.inCourse || (S.LearnFlow && S.LearnFlow.active()));
 
   const L = (S.Learn = {
     answerKinds: {},
@@ -38,7 +39,6 @@
       app = S.Learner || app;
       if (hash.startsWith('lesson=')) return lessonPage(app, main, hash.slice(7), opts || {});
       if (hash.startsWith('exercise=')) return exercisePage(app, main, hash.slice(9), opts || {});
-      if (hash.startsWith('tour=')) { const id = hash.slice(5); setTimeout(() => S.Tour.start(id), 0); return listPage(app, main); }
       return listPage(app, main);
     },
   });
@@ -60,26 +60,39 @@
       return { dispose() {} };
     }
     box.appendChild(h('p.lead', 'Lessons explain each idea with pictures that run on real values; exercises are checked the moment you answer, from a schedule worked out by hand to a page walk or a program\'s possible outputs, with hints when you are stuck. Your progress stays in this browser.'));
-    box.appendChild(h('div.learn-sum', h('div', h('b', rd + ' of ' + nl), ' lessons read'), h('div.fc-bar', h('i', { style: { width: (nl ? Math.round((100 * rd) / nl) : 0) + '%' } })), h('div', h('b', sv + ' of ' + nx), ' exercises solved'), h('div.fc-bar', h('i', { style: { width: (nx ? Math.round((100 * sv) / nx) : 0) + '%' } }))));
-    if (C().tours.size) {
-      const tours = h('div.tour-list');
-      for (const t of C().tours.values()) { const b = h('button.chip', { type: 'button', dataset: { tour: t.id } }, icon('flag'), t.title, p.tours[t.id] ? ' ✓' : ''); b.addEventListener('click', () => S.Tour.start(t.id)); tours.appendChild(b); }
-      box.append(h('h2.sub-title', 'Guided tours'), tours);
-    }
-    for (const part of S.parts) {
-      const mine = chs.filter((c) => c.part === part.id);
-      if (!mine.length) continue;
-      const sec = h('section.part', h('div.part-head', h('span.num', String(part.n)), h('h2', part.title)));
-      const grid = h('div.chap-grid');
-      for (const ch of mine) {
-        const card = h('div.card.chap-card', { dataset: { chapter: ch.id } }, h('h3', ch.title), ch.blurb ? h('p.muted', ch.blurb) : null);
-        const list = h('ul.chap-items');
-        for (const id of ch.lessons) { const l = C().lessons.get(id); list.appendChild(h('li' + (p.read[id] ? '.done' : ''), h('a', { href: '#lesson=' + id }, icon('book'), h('span', l.title)), l.minutes ? h('span.meta', l.minutes + ' min') : null, p.read[id] ? h('span.ok', { title: 'Read' }, '✓') : null)); }
-        for (const id of ch.exercises) { const x = C().exercises.get(id); list.appendChild(h('li' + (p.solved[id] ? '.done' : ''), h('a', { href: '#exercise=' + id }, icon('edit'), h('span', x.title)), h('span.meta', { title: LEVEL[x.level || 1] }, '●'.repeat(x.level || 1)), p.solved[id] ? h('span.ok', { title: 'Solved' }, '✓') : null)); }
-        card.appendChild(list);
-        grid.appendChild(card);
+    { const O = S.LearnOrder.build(), n = O.flat.length, d = O.flat.filter(S.LearnOrder.isDone).length;
+      box.appendChild(h('div.learn-sum', h('div', h('b', d + ' of ' + n), ' steps done: topics, lessons and exercises'), h('div.fc-bar', h('i', { style: { width: (n ? Math.round((100 * d) / n) : 0) + '%' } })))); }
+    // Everything, in one curated order: per part, a table per chapter of its topics, lessons and exercises, each
+    // with a done mark and the word on what to look for; totals on top. Starting a step walks on with the learning bar.
+    const O = S.LearnOrder.build();
+    const go = (it) => (e) => { if (e.button || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); S.LearnOrder.go(it); };
+    const meta = (it) => (it.type === 'lesson' ? (C().lessons.get(it.id).minutes ? C().lessons.get(it.id).minutes + ' min' : '') : it.type === 'exercise' ? LEVEL[C().exercises.get(it.id).level || 1] : '');
+    for (const P of O.parts) {
+      const all = P.chapters.flatMap((o) => o.items), pd = all.filter(S.LearnOrder.isDone).length;
+      const firstOpen = all.find((it) => !S.LearnOrder.isDone(it));
+      const sec = h('section.part', { id: 'learn-part-' + P.part.id },
+        h('div.part-head', h('span.num', String(P.part.n)), h('h2', P.part.title), h('span.part-n', pd + ' of ' + all.length + ' done')));
+      if (firstOpen) {
+        const start = h('a.btn.small' + (pd ? '' : '.primary'), { href: '#' + S.LearnOrder.hashOf(firstOpen), dataset: { start: P.part.id } }, icon('run'),
+          pd ? 'Continue: ' + S.LearnOrder.titleOf(firstOpen) : 'Start this part');
+        start.addEventListener('click', go(firstOpen));
+        sec.appendChild(h('div.part-start', start));
       }
-      sec.appendChild(grid);
+      for (const o of P.chapters) {
+        const cd = S.LearnOrder.chapterDone(o);
+        const table = h('ol.learn-table', { dataset: { chapter: o.ch.id } });
+        for (const it of o.items) {
+          const d = S.LearnOrder.isDone(it);
+          const a = h('a', { href: '#' + S.LearnOrder.hashOf(it) }, S.LearnOrder.titleOf(it)); a.addEventListener('click', go(it));
+          table.appendChild(h('li' + (d ? '.done' : ''), { dataset: { kind: it.type, id: it.id } },
+            h('span.lt-mark', { title: d ? 'Done' : 'Not done yet', 'aria-label': d ? 'Done' : 'Not done' }, d ? icon('check') : ''),
+            h('span.lt-kind', icon(S.LearnOrder.ICON[it.type]), S.LearnOrder.KIND[it.type]),
+            h('div.lt-main', a, it.note && it.note.replace(/\.$/, '').toLowerCase() !== S.LearnOrder.titleOf(it).toLowerCase() ? h('p', it.note) : null),
+            h('span.lt-meta', meta(it))));
+        }
+        sec.appendChild(h('div.card.learn-chapter', h('div.lc-head', h('h3', o.ch.title), h('span.lc-n', cd + ' of ' + o.items.length + ' done'),
+          h('span.fc-bar', h('i', { style: { width: Math.round((100 * cd) / o.items.length) + '%' } }))), o.ch.blurb ? h('p.muted.lc-blurb', o.ch.blurb) : null, table));
+      }
       box.appendChild(sec);
     }
     main.appendChild(box);
@@ -102,7 +115,7 @@
     // previous / done
     const ch = C().chapterOf(l), ids = ch ? ch.lessons : [], k = ids.indexOf(id);
     const nav = h('div.ls-nav');
-    if (!opts.inCourse) {
+    if (!inFlow(opts)) {
       nav.appendChild(k > 0 ? h('a.btn', { href: '#lesson=' + ids[k - 1] }, icon('stepBack'), 'Previous lesson') : h('span'));
       const done = h('button.btn.primary', { type: 'button', id: 'lessonDone' }, icon('check'), k + 1 < ids.length ? 'Done, next lesson' : 'Done');
       done.addEventListener('click', () => { mark('read', id); location.hash = k + 1 < ids.length ? 'lesson=' + ids[k + 1] : ch && ch.exercises.length ? 'exercise=' + ch.exercises[0] : 'learn'; });
@@ -246,7 +259,7 @@
       if (r.ok) {
         mark('solved', id);
         const ch = C().chapterOf(x), ids = ch ? ch.exercises : [], k = ids.indexOf(id);
-        if (!opts.inCourse && k + 1 < ids.length) result.appendChild(h('a.btn.small.primary', { href: '#exercise=' + ids[k + 1], id: 'btnNextEx' }, 'Next exercise', icon('stepOver')));
+        if (!inFlow(opts) && k + 1 < ids.length) result.appendChild(h('a.btn.small.primary', { href: '#exercise=' + ids[k + 1], id: 'btnNextEx' }, 'Next exercise', icon('stepOver')));
       }
     });
     box.appendChild(h('div.ex-tools', check, hintBtn, h('a.btn.ghost', { href: '#learn' }, 'All exercises')));
@@ -321,75 +334,6 @@
     return { get: () => null };
   }
 
-  // ---- guided tours -------------------------------------------------------------------------------------------
-  S.Tour = {
-    active: null,
-    start(id) {
-      const t = C() && C().tours.get(id);
-      if (!t) { S.UI.toast('There is no tour called ' + id + '.', 'err'); return; }
-      this.close();
-      this.active = { t, i: 0 };
-      this.show();
-    },
-    close() {
-      if (this.box) this.box.remove();
-      this.box = null;
-      document.querySelectorAll('.tour-hi').forEach((e) => e.classList.remove('tour-hi'));
-      document.removeEventListener('keydown', this.onKey, true);
-      this.active = null;
-    },
-    onRoute() { /* a tour that changes the route waits for the page in show() */ },
-    async show() {
-      const a = this.active;
-      if (!a) return;
-      const st = a.t.steps[a.i];
-      // a step {lab: id, setup: values} opens that lab set up so (route defaults to the lab's page); the preset is
-      // taken when the lab opens, so the page opens again even when the tour is already on it
-      if (st.lab !== undefined && S.Labs && S.Labs.get(st.lab)) {
-        if (st.setup) S.Labs.preset(st.lab, st.setup);
-        const to = st.route !== undefined ? st.route : 'labs/' + st.lab;
-        window.__prosesReady = false;
-        if (location.hash.replace(/^#/, '') === to) S.app.route(); else location.hash = to;
-        for (let k = 0; k < 80 && !window.__prosesReady; k++) await new Promise((r) => setTimeout(r, 50));
-        await new Promise((r) => setTimeout(r, 120));
-      } else if (st.route !== undefined && location.hash.replace(/^#/, '') !== st.route) { location.hash = st.route; await new Promise((r) => setTimeout(r, 120)); }
-      if (st.before) { try { st.before(S.app); } catch (e) { /* the step still shows */ } }
-      let target = null;
-      for (let k = 0; k < 30 && st.target && !(target = document.querySelector(st.target)); k++) await new Promise((r) => setTimeout(r, 60));
-      if (this.active !== a) return;
-      if (this.box) this.box.remove();
-      document.querySelectorAll('.tour-hi').forEach((e) => e.classList.remove('tour-hi'));
-      if (target) { target.classList.add('tour-hi'); target.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
-      const last = a.i === a.t.steps.length - 1;
-      const back = h('button.btn.small', { type: 'button', id: 'tourBack', disabled: a.i === 0 }, 'Back');
-      const next = h('button.btn.small.primary', { type: 'button', id: 'tourNext' }, last ? 'Finish' : 'Next');
-      const close = h('button.icon-btn.tour-x', { type: 'button', id: 'tourClose', 'aria-label': 'Close the tour' }, icon('x'));
-      back.addEventListener('click', () => { a.i--; this.show(); });
-      next.addEventListener('click', () => { if (last) { const p = prog(); p.tours[a.t.id] = Date.now(); saveProg(p); this.close(); S.UI.toast('Tour finished.', 'ok', 2000); } else { a.i++; this.show(); } });
-      close.addEventListener('click', () => this.close());
-      this.box = h('div.tour', { role: 'dialog', 'aria-label': a.t.title, id: 'tourBox' },
-        h('div.tour-k', a.t.title + ' · ' + (a.i + 1) + ' of ' + a.t.steps.length), close,
-        h('div.tour-t', inline(st.text)), h('div.tour-b', back, next));
-      document.body.appendChild(this.box);
-      this.place(target);
-      this.onKey = this.onKey || ((e) => { if (!this.active || S.UI.anyModalOpen()) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.close(); } });
-      document.addEventListener('keydown', this.onKey, true);
-      setTimeout(() => next.focus(), 30);
-    },
-    place(target) {
-      const b = this.box, bw = b.offsetWidth, bh = b.offsetHeight, W = innerWidth, H = innerHeight;
-      let x, y;
-      if (target) {
-        const r = target.getBoundingClientRect();
-        x = Math.min(W - bw - 12, Math.max(12, r.left));
-        y = r.bottom + 12;
-        if (y + bh > H - 12) y = r.top - bh - 12;
-        if (y < 12) y = Math.max(12, Math.min(H - bh - 12, r.top + 12));
-      } else { x = (W - bw) / 2; y = (H - bh) / 2; }
-      b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
-    },
-  };
-
   // ---- the Learn page ---------------------------------------------------------------------------------------
   /** the page object the app keeps: the keys go to the player last pointed at, a redraw redraws every figure */
   L.page = function (page) {
@@ -409,7 +353,7 @@
   S.Pages.register('learn', {
     nav: 'learn',
     open(app, main, rest) {
-      const hash = !rest || rest === 'learn' ? '' : rest.replace(/^(lesson|exercise|tour)\//, '$1=');
+      const hash = !rest || rest === 'learn' ? '' : rest.replace(/^(lesson|exercise)\//, '$1=');
       return L.page(L.open(app, main, hash));
     },
   });

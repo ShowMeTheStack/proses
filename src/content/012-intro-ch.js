@@ -20,21 +20,6 @@
     solution: { policy: 'rr', quantum: 3 },
     wrong: [{ policy: 'fcfs' }, { policy: 'rr', quantum: 1 }, { policy: 'rr', quantum: 8 }] });
 
-  // ---- the guided tour ---------------------------------------------------------------------------------------------
-  C.tour({
-    id: 'os-tour', title: 'Tour: what an operating system does', blurb: 'One CPU shared out, the mode bit, the trap path, a system call, the timer and the boot, in eight steps.',
-    steps: [
-      { route: 'part=intro', target: '#main', text: 'Part 1 of the catalogue: what the operating system gives every program, and the hardware that lets it stay in charge.' },
-      { route: 'topic=p01-cpu-share', target: '#stageWrap', text: 'Three programs share one CPU in slices. Below the real timeline, each program\'s own view: its work without a gap, though the wall clock says otherwise.' },
-      { target: '#btnPlay', text: 'Play steps through the run; the arrow keys go one step at a time, forwards or back.' },
-      { route: 'topic=p01-modes', target: '#inputs', text: 'Type a program for the toy CPU and choose the mode it starts in: a privileged instruction in user mode traps, the same one in kernel mode runs.' },
-      { route: 'topic=p01-trap', target: '#stageWrap', text: 'The one path every interrupt, exception and system call takes: the mode bit, the kernel stack, the trap frame, the trap table, and return-from-trap.' },
-      { route: 'topic=p01-syscall', target: '#stageWrap', text: 'A system call from the C library\'s wrapper to the kernel\'s table and back, with the result in rax, or −1 and errno.' },
-      { route: 'topic=p01-lde', target: '#stageWrap', text: 'Programs run straight on the CPU; the timer is how the kernel takes it back. Turn the timer off and watch a loop keep the CPU for ever.' },
-      { route: 'learn', target: '[data-chapter="os-what"]', text: 'The lessons and exercises of this part start here: schedules by hand, traps to classify, write calls to count, and C to write and check.' },
-    ],
-  });
-
   // ---- a course through every topic of the part --------------------------------------------------------------------
   C.course({
     id: 'os-course', title: 'What an operating system does', blurb: 'All thirteen topics of part 1, from one CPU shared out to the shapes a kernel can take, with lessons and exercises on the way.',
@@ -76,7 +61,7 @@
     for (const id of C.chapters.filter((c) => c.part === 'intro').flatMap((c) => c.lessons)) S.Checks.push({ group: 'learn', name: 'lesson ' + id, hash: 'lesson=' + id, ready: lessonReady, sel: '#main' });
     for (const id of ['os-x-share-chart', 'os-x-slices', 'os-x-seats', 'os-x-code-report', 'os-x-roles', 'os-x-privileged', 'os-x-trap-frame', 'os-x-trap-count', 'os-x-errno', 'os-x-count-writes', 'os-x-code-one-write', 'os-x-structure-cost'])
       S.Checks.push({ group: 'learn', name: 'exercise ' + id, hash: 'exercise=' + id, ready: exReady, sel: '#main' });
-    S.Checks.push({ group: 'learn', name: 'course os-course', hash: 'course=os-course', ready: "document.querySelector('#courseView')", sel: '#main' });
+    S.Checks.push({ group: 'learn', name: 'learn part intro', hash: 'learn', ready: "document.querySelector('#learn-part-intro .learn-table')", sel: '#learn-part-intro' });
     S.Checks.push({ group: 'learn', name: 'os challenge os-ch-timer', hash: 'challenge/os-ch-timer', ready: "document.querySelector('#challengeView')", sel: '#main' });
   }
 })(globalThis.Proses = globalThis.Proses || {});
