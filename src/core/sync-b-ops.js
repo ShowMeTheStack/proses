@@ -190,7 +190,7 @@
     run(M, th, o) {
       const i = at(M, th, o), v = M.load(th, o.v, i);
       th.reg[o.into || o.v] = Array.isArray(v) ? v.slice() : v; M.advance(th);
-      return { kind: 'read', say: `${th.name} reads ${where(o, i)}: \`${show(v)}\`${M.tso && th.sb.some((s) => s[0] === o.v) ? ' (from its own store buffer)' : ''}.` };
+      return { kind: 'read', say: `${th.name} reads ${where(o, i)}: \`${show(v)}\`${M.tso && th.sb.some((s) => s[0] === o.v && s[1] === i) ? ' (from its own store buffer)' : ''}.` };
     },
   };
   ops.write = {
